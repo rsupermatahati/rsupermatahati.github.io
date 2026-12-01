@@ -6,7 +6,8 @@ const rooms = [
         facilities: "Bed Pasien, Bed Penunggu, Telpon, AC, Meja Kerja LCD TV 32 inci (Saluran lokal), Exclusive Nakas, Lemari Pakaian, Kursi Sofa Tamu, Work Desk, View (Kota dan Laut). Kamar Mandi : Washtafel, Shower Air Panas / Dingin, Luas kamar : 28.25 m2, Ventilasi tekanan negatif.",
         classType: "Presiden Suite",
         beds: "1 Bed",
-        image: "images/presiden-suite.jpg"
+        image: "images/presiden-suite.jpg",
+        gallery: "images/berlian.jpg,images/emerald.jpg,images/intan.jpg,images/mirah.jpg,images/ruby.jpg,images/suite.jpg"
     },
     {
         name: "Suite",
@@ -14,7 +15,8 @@ const rooms = [
         facilities: "Bed Pasien, Bed Penunggu, Telpon, AC, Meja Kerja LCD TV 32 inci (Saluran lokal), Exclusive Nakas, Lemari Pakaian, Kursi Sofa Tamu, Work Desk, View (Kota dan Laut). Kamar Mandi : Washtafel, Shower Air Panas / Dingin, Luas kamar : 24.25 m2, Ventilasi tekanan negatif.",
         classType: "Suite",
         beds: "1 Bed",
-        image: "images/suite.jpg"
+        image: "images/suite.jpg",
+        gallery: "images/berlian.jpg,images/emerald.jpg,images/intan.jpg,images/mirah.jpg,images/ruby.jpg,images/suite.jpg"
     },
     {
         name: "Emerald",
@@ -22,7 +24,8 @@ const rooms = [
         facilities: "Bed Pasien, Bed Penunggu, Telpon, AC, Meja Kerja LCD TV 32 inci (Saluran lokal), Exclusive Nakas, Lemari Pakaian, Kursi Sofa. Kamar Mandi : Washtafel, Shower Air Panas / Dingin, Luas kamar : 19.25 m2, Ventilasi tekanan negatif.",
         classType: "VVIP",
         beds: "1 Bed",
-        image: "images/emerald.jpg"
+        image: "images/emerald.jpg",
+        gallery: "images/berlian.jpg,images/emerald.jpg,images/intan.jpg,images/mirah.jpg,images/ruby.jpg,images/suite.jpg"
     },
     {
         name: "Berlian",
@@ -30,7 +33,8 @@ const rooms = [
         facilities: "Bed Pasien, Bed Penunggu, Telpon, AC, LCD TV 32 inci (Saluran lokal), Exclusive Nakas, Lemari Pakaian, Kursi Sofa. Kamar Mandi : Washtafel, Shower Air Panas / Dingin, Luas kamar : 15.20 m2, Ventilasi tekanan negatif.",
         classType: "VIP",
         beds: "1 Bed",
-        image: "images/berlian.jpg"
+        image: "images/berlian.jpg",
+        gallery: "images/berlian.jpg,images/emerald.jpg,images/intan.jpg,images/mirah.jpg,images/ruby.jpg,images/suite.jpg"
     },
     {
         name: "Intan",
@@ -38,7 +42,8 @@ const rooms = [
         facilities: "Bed Pasien, AC, Exlusive Nakas, Kursi Penunggu. Kamar Mandi : Washtafel, Shower Dingin, Luas kamar : 14.45 m2, Ventilasi tekanan negatif.",
         classType: "Kelas 1",
         beds: "1 Bed",
-        image: "images/intan.jpg"
+        image: "images/intan.jpg",
+        gallery: "images/berlian.jpg,images/emerald.jpg,images/intan.jpg,images/mirah.jpg,images/ruby.jpg,images/suite.jpg"
     },
     {
         name: "Mirah",
@@ -46,7 +51,8 @@ const rooms = [
         facilities: "Bed Pasien, AC, Exlusive Nakas, Kursi Penunggu. Kamar Mandi : Washtafel, Shower Dingin, Luas kamar : 30.10 m2, Ventilasi tekanan negatif.",
         classType: "Kelas 3",
         beds: "4 Bed",
-        image: "images/mirah.jpg"
+        image: "images/mirah.jpg",
+        gallery: "images/berlian.jpg,images/emerald.jpg,images/intan.jpg,images/mirah.jpg,images/ruby.jpg,images/suite.jpg"
     }
 ];
 
@@ -55,14 +61,40 @@ function renderRooms() {
     const container = document.getElementById('room-container');
     if (!container) return;
 
-    container.innerHTML = rooms.map(room => `
+    container.innerHTML = rooms.map(room => {
+        // Pecah string gallery menjadi array URL gambar
+        // Jika room.gallery kosong, fallback ke [room.image]
+        const galleryImages = room.gallery
+            ? room.gallery.split(',').map(url => url.trim())
+            : [room.image];
+
+        return `
         <div class="col">
             <div class="card h-100 border-0 bg-body p-0" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
                 <div class="card-body p-0 m-0">
                     <div class="row gy-2">
                         <div class="col-12 col-lg-4 col-xxl-3">
-                            <div class="overflow-hidden bg-body-tertiary border rounded-3">
-                                <img src="${room.image}" class="card-img-top rounded-3 viewerjs" alt="${room.name}" style="aspect-ratio: 4/3; object-fit: cover;" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
+                            <!-- Pembungkus Galeri -->
+                            <div class="overflow-hidden bg-body-tertiary border rounded-3 position-relative viewerjs-room-gallery">
+                                <!-- 1 Thumbnail Utama yang Tampil (Trigger) -->
+                                <img src="${room.image}" 
+                                    class="card-img-top rounded-3 gallery-trigger" 
+                                    alt="${room.name}" 
+                                    style="aspect-ratio: 4/3; object-fit: cover; cursor: pointer;" 
+                                    onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
+                                
+                                <!-- Badge indikator jumlah foto (Opsional) -->
+                                ${galleryImages.length > 1 ? `
+                                <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-2" style="pointer-events: none;">
+                                    +${galleryImages.length} Foto
+                                </span>` : ''}
+
+                                <!-- Daftar Gambar Slide (Tersembunyi) -->
+                                <div class="gallery-list d-none">
+                                    ${galleryImages.map((imgUrl, index) => `
+                                        <img src="${imgUrl}" alt="${room.name} - Foto ${index + 1}">
+                                    `).join('')}
+                                </div>
                             </div>
                         </div>
                         <div class="col-12 col-lg-8 col-xxl-9">
@@ -85,5 +117,34 @@ function renderRooms() {
                 </div>
             </div>
         </div>
-    `).join('');
+        `;
+    }).join('');
+
+    // Inisialisasi Viewer.js setelah elemen kamar selesai dirender ke DOM
+    initRoomGalleries();
+}
+
+// Fungsi khusus inisialisasi Viewer.js untuk galeri kamar
+function initRoomGalleries() {
+    const galleries = document.querySelectorAll('.viewerjs-room-gallery');
+
+    galleries.forEach(gallery => {
+        const trigger = gallery.querySelector('.gallery-trigger');
+        const list = gallery.querySelector('.gallery-list');
+
+        if (trigger && list) {
+            const viewer = new Viewer(list, {
+                navbar: true,    
+                toolbar: false,  
+                navigation: true,
+                title: true,    
+                tooltip: false,
+                loop: true,
+            });
+
+            trigger.addEventListener('click', () => {
+                viewer.show();
+            });
+        }
+    });
 }

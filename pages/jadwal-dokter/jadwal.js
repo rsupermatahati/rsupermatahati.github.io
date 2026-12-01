@@ -141,14 +141,14 @@ function initJadwalDokter() {
                 var dayCols = DAYS.map(function (day) {
                     var slots = (doc.jadwal && doc.jadwal[day]) ? doc.jadwal[day] : [];
                     var isHighlighted = hariFilter === day;
-                    var tdClass = isHighlighted ? ' class="table-primary border-0 bg-opacity-50"' : "";
+                    var tdClass = isHighlighted ? ' class="table-success border-0 bg-opacity-50"' : "";
 
                     if (slots.length === 0) {
                         return "<td" + tdClass + '><span class="text-body-secondary">-</span></td>';
                     }
 
                     var badges = slots.map(function (slot) {
-                        return '<span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle py-2 mb-1">' +
+                        return '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle py-2 mb-1">' +
                             escapeHtml(slot) +
                             "</span>";
                     }).join("<br>");
@@ -158,20 +158,20 @@ function initJadwalDokter() {
 
                 return (
                     "<tr>" +
-                    '<td class="fw-semibold">' + escapeHtml(doc.dokter) + "</td>" +
+                    '<td class="fw-medium">' + escapeHtml(doc.dokter) + "</td>" +
                     dayCols +
                     "</tr>"
                 );
             }).join("");
 
             return (
-                '<div class="card border-0 mb-4">' +
-                '<div class="card-header border border-bottom-0 py-3 d-flex justify-content-between align-items-center">' +
-                '<h5 class="mb-0 fw-bold">' + escapeHtml(poliName) + "</h5>" +
+                '<div class="card border border-success mb-4">' +
+                '<div class="card-header bg-success text-bg-success border border-success d-flex justify-content-between align-items-center">' +
+                '<h5 class="mb-0 fw-medium">' + escapeHtml(poliName) + "</h5>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
                 "</div>" +
-                '<div class="card-body p-0 table-responsive">' +
-                '<table class="table table-bordered table-hover align-top mb-0" style="font-size: 0.86rem;">' +
+                '<div class="card-body table-responsive p-3">' +
+                '<table class="table" style="font-size: 0.86rem;">' +
                 '<thead>' +
                 "<tr>" +
                 "<th>Dokter</th>" +
