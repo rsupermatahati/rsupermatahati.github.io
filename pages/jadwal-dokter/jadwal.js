@@ -170,7 +170,8 @@ function initJadwalDokter() {
                 '<h5 class="mb-0 fw-medium">' + escapeHtml(poliName) + "</h5>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
                 "</div>" +
-                '<div class="card-body table-responsive p-3">' +
+                '<div class="card-body p-3">' +
+                '<div class="table-responsive p-0">' +
                 '<table class="table" style="font-size: 0.86rem;">' +
                 '<thead>' +
                 "<tr>" +
@@ -186,6 +187,7 @@ function initJadwalDokter() {
                 "</thead>" +
                 "<tbody>" + rowsHtml + "</tbody>" +
                 "</table>" +
+                "</div>" +
                 "</div>" +
                 "</div>"
             );
