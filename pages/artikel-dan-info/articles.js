@@ -163,9 +163,9 @@ function renderArticles(articles) {
           <div class="col-md-8">
             <div class="card-body h-100 px-0 px-md-3">
               <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${formatDateID(item.tanggal)}</small>
-              <h5 class="card-title fw-bold mt-1 mb-2">${item.judul}</h5>
+              <a href="/pages/artikel-dan-info/detail.html?id=${item.id}" class="link-body-emphasis text-decoration-none"><h4 class="fw-bold mt-1 mb-2">${item.judul}</h4></a>
               <p class="card-text text-body">${makeExcerpt(item.isi)}</p>
-              <a href="/pages/artikel-dan-berita/detail.html?id=${item.id}" class="btn btn-outline-success btn-sm mt-auto">
+              <a href="/pages/artikel-dan-info/detail.html?id=${item.id}" class="link-success mt-auto">
                 Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
@@ -232,7 +232,7 @@ async function initArticleDetail() {
   const articleId = urlParams.get('id');
 
   if (!articleId) {
-    container.innerHTML = `<div class="alert alert-warning">Parameter artikel tidak valid. <a href="/pages/artikel-dan-berita/index.html">Kembali</a>.</div>`;
+    container.innerHTML = `<div class="alert alert-warning">Parameter artikel tidak valid. <a href="/pages/artikel-dan-info/index.html">Kembali</a>.</div>`;
     return;
   }
 
@@ -273,8 +273,8 @@ async function initArticleDetail() {
     container.innerHTML = `
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb small">
-          <li class="breadcrumb-item"><a href="/">Beranda</a></li>
-          <li class="breadcrumb-item"><a href="/pages/artikel-dan-berita/index.html">Artikel & Berita</a></li>
+          <li class="breadcrumb-item"><a href="/" class="link-success">Beranda</a></li>
+          <li class="breadcrumb-item"><a href="/pages/artikel-dan-info/index.html" class="link-success">Artikel & Info</a></li>
           <li class="breadcrumb-item active" aria-current="page">${article.judul}</li>
         </ol>
       </nav>
@@ -295,7 +295,7 @@ async function initArticleDetail() {
       </div>
 
       <div class="mt-5">
-        <a href="/pages/artikel-dan-berita/index.html" class="btn btn-outline-secondary btn-sm">
+        <a href="/pages/artikel-dan-info/index.html" class="link-secondary">
           <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Artikel
         </a>
       </div>
@@ -303,6 +303,6 @@ async function initArticleDetail() {
 
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<div class="alert alert-danger">Artikel tidak ditemukan. <a href="/pages/artikel-dan-berita/index.html">Kembali</a>.</div>`;
+    container.innerHTML = `<div class="alert alert-danger">Artikel tidak ditemukan. <a href="/pages/artikel-dan-info/index.html">Kembali</a>.</div>`;
   }
 }
