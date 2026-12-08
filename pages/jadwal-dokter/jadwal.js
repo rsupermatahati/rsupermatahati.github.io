@@ -165,9 +165,9 @@ function initJadwalDokter() {
             }).join("");
 
             return (
-                '<div class="card border border-success mb-4">' +
-                '<div class="card-header bg-success text-bg-success border border-success d-flex justify-content-between align-items-center">' +
-                '<h5 class="mb-0 fw-medium">' + escapeHtml(poliName) + "</h5>" +
+                '<div class="card mb-4">' +
+                '<div class="card-header d-flex justify-content-between align-items-center py-3">' +
+                '<h5 class="mb-0 fw-medium text-success">' + escapeHtml(poliName) + "</h5>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
                 "</div>" +
                 '<div class="card-body p-3">' +
