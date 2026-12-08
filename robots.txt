@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rsupermatahati.github.io/sitemap.xml
+Sitemap: https://rsupermatahati.com/sitemap.xml
