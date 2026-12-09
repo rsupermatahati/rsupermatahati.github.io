@@ -101,15 +101,16 @@ function renderFAQ(data) {
   }
 
   container.innerHTML = data.map((item, index) => {
-    const formattedJawaban = item.jawaban ? item.jawaban.toString().replace(/\n/g, '<br>') : '';
-    const collapseId = `faq-collapse-${item.id || index}`;
-    const headingId = `faq-heading-${item.id || index}`;
+    const formattedJawaban = escapeHtml(item.jawaban || '').replace(/\n/g, '<br>');
+    const safeId = String(item.id || index).replace(/[^a-zA-Z0-9_-]/g, '');
+    const collapseId = `faq-collapse-${safeId}`;
+    const headingId = `faq-heading-${safeId}`;
 
     return `
       <div class="accordion-item rounded border mb-3">
         <h2 class="accordion-header rounded" id="${headingId}">
           <button class="accordion-button ${index === 0 ? '' : 'collapsed'} fw-semibold text-body rounded" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${index === 0 ? 'true' : 'false'}" aria-controls="${collapseId}">
-            ${item.pertanyaan || ''}
+            ${escapeHtml(item.pertanyaan || '')}
           </button>
         </h2>
         <div id="${collapseId}" class="accordion-collapse collapse notranslate ${index === 0 ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#faq-accordion">

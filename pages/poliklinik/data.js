@@ -85,16 +85,16 @@ function renderPoli(rawData, mainContainer) {
       <div class="col">
         <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(dokter.nama)}" class="text-decoration-none text-body">
           <div class="card h-100 rounded-4 bg-body-tertiary">
-            <img src="${dokter.foto}" 
+            <img src="${safeUrl(dokter.foto, '/assets/images/image-placeholder.svg')}" 
                 loading="lazy" 
                 decoding="async" 
                 onerror="this.onerror=null; this.src='/assets/images/image-placeholder.svg';" 
                 class="card-img-top rounded-top-4" 
-                alt="${dokter.nama}" 
+                alt="${escapeHtml(dokter.nama)}" 
                 style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center;">
             <div class="card-body text-center">
-              <h6 class="card-title">${dokter.nama}</h6>
-              <p class="card-text text-muted">${dokter.spesialis}</p>
+              <h6 class="card-title">${escapeHtml(dokter.nama)}</h6>
+              <p class="card-text text-muted">${escapeHtml(dokter.spesialis)}</p>
             </div>
           </div>
         </a>
@@ -105,8 +105,8 @@ function renderPoli(rawData, mainContainer) {
     masterHTML += `
       <div class="poli-section mb-5">
         <div class="border-start border-success border-4 ps-3">
-          <h3 class="text-success">${poli.nama}</h3>
-          <h6 class="text-muted">${poli.deskripsi}</h6>
+          <h3 class="text-success">${escapeHtml(poli.nama)}</h3>
+          <h6 class="text-muted">${escapeHtml(poli.deskripsi)}</h6>
         </div>
         <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3 py-2">
           ${doctorCardsHTML}

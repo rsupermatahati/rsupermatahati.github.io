@@ -1,5 +1,36 @@
 // GANTI DENGAN URL WEB APP APPS SCRIPT ANDA (akhiran /exec)
 var JADWAL_API_URL = "https://script.google.com/macros/s/AKfycbwIgb3EZmhmZImAJd4hJWx-HdYY5tCdccongX71tg2M4ppw-4yrD9OBNcBIhMjtvhw/exec";
+var JADWAL_CACHE_KEY = "jadwal_data_cache";
+var JADWAL_CACHE_TIME_KEY = "jadwal_data_timestamp";
+var JADWAL_CACHE_TTL = 5 * 60 * 1000; // 5 menit dalam milidetik
+
+// Helper: baca cache jadwal dari localStorage (data + status validitas)
+function readCachedJadwal() {
+    try {
+        var cachedData = localStorage.getItem(JADWAL_CACHE_KEY);
+        if (!cachedData) return { data: null, valid: false };
+
+        var data = JSON.parse(cachedData);
+        if (!Array.isArray(data)) return { data: null, valid: false };
+
+        var cachedTime = parseInt(localStorage.getItem(JADWAL_CACHE_TIME_KEY), 10);
+        var isCacheValid = !!cachedTime && (Date.now() - cachedTime) < JADWAL_CACHE_TTL;
+
+        return { data: data, valid: isCacheValid };
+    } catch (e) {
+        return { data: null, valid: false };
+    }
+}
+
+// Helper: simpan jadwal + timestamp ke localStorage
+function setCachedJadwal(data) {
+    try {
+        localStorage.setItem(JADWAL_CACHE_KEY, JSON.stringify(data));
+        localStorage.setItem(JADWAL_CACHE_TIME_KEY, Date.now().toString());
+    } catch (e) {
+        // Abaikan jika localStorage penuh atau tidak tersedia
+    }
+}
 
 function initJadwalDokter() {
     var container = document.getElementById("jadwalGroupedContainer");
@@ -43,6 +74,17 @@ function initJadwalDokter() {
     loadJadwal();
 
     async function loadJadwal() {
+        // 1. Cek cache lokal (localStorage + timestamp), sama seperti halaman poliklinik
+        var cached = readCachedJadwal();
+
+        if (cached.data && cached.valid) {
+            ALL_DATA = cached.data;
+            populatePoliDropdown(ALL_DATA);
+            renderGroupedJadwal();
+            return;
+        }
+
+        // 2. Fetch ke API jika cache kosong atau sudah expired
         try {
             var res = await fetch(JADWAL_API_URL);
             if (!res.ok) throw new Error("HTTP " + res.status);
@@ -53,9 +95,21 @@ function initJadwalDokter() {
             }
 
             ALL_DATA = Array.isArray(json.data) ? json.data : [];
+
+            // 3. Simpan hasil fetch ke cache
+            setCachedJadwal(ALL_DATA);
+
             populatePoliDropdown(ALL_DATA);
             renderGroupedJadwal();
         } catch (err) {
+            // Fallback ke cache lama (walau sudah expired) jika fetch gagal
+            if (cached.data) {
+                ALL_DATA = cached.data;
+                populatePoliDropdown(ALL_DATA);
+                renderGroupedJadwal();
+                return;
+            }
+
             var errBox = document.getElementById("errorBox");
             if (errBox) {
                 errBox.classList.remove("d-none");

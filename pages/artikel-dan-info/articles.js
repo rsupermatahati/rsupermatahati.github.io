@@ -158,14 +158,14 @@ function renderArticles(articles) {
       <div class="card h-100 border-0">
         <div class="row g-0 align-items-top">
           <div class="col-md-4">
-            <img src="${item.gambar || '/assets/images/image-placeholder.svg'}" class="img-fluid rounded h-100 w-100 border" alt="${item.judul}" style="aspect-ratio: 6/4; object-fit: cover; object-position: center; min-height: 180px;">
+            <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded h-100 w-100 border" alt="${escapeHtml(item.judul)}" style="aspect-ratio: 6/4; object-fit: cover; object-position: center; min-height: 180px;">
           </div>
           <div class="col-md-8">
             <div class="card-body h-100 px-0 px-md-3">
-              <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${formatDateID(item.tanggal)}</small>
-              <a href="/pages/artikel-dan-info/detail.html?id=${item.id}" class="link-body-emphasis text-decoration-none"><h4 class="fw-bold mt-1 mb-2">${item.judul}</h4></a>
-              <p class="card-text text-body">${makeExcerpt(item.isi)}</p>
-              <a href="/pages/artikel-dan-info/detail.html?id=${item.id}" class="link-success mt-auto">
+              <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${escapeHtml(formatDateID(item.tanggal))}</small>
+              <a href="/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}" class="link-body-emphasis text-decoration-none"><h4 class="fw-bold mt-1 mb-2">${escapeHtml(item.judul)}</h4></a>
+              <p class="card-text text-body">${escapeHtml(makeExcerpt(item.isi))}</p>
+              <a href="/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}" class="link-success mt-auto">
                 Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
@@ -267,27 +267,27 @@ async function initArticleDetail() {
 
     if (!article) throw new Error('Artikel tidak ditemukan');
 
-    document.title = `${article.judul} - RSU Permata Hati`;
-    const formattedContent = article.isi ? article.isi.replace(/\n/g, '<br>') : '';
+    document.title = `${String(article.judul || '').replace(/<[^>]*>/g, '')} - RSU Permata Hati`;
+    const formattedContent = sanitizeHtml(article.isi || '').replace(/\n/g, '<br>');
 
     container.innerHTML = `
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb small">
           <li class="breadcrumb-item"><a href="/" class="link-success">Beranda</a></li>
           <li class="breadcrumb-item"><a href="/pages/artikel-dan-info/index.html" class="link-success">Artikel & Info</a></li>
-          <li class="breadcrumb-item active" aria-current="page">${article.judul}</li>
+          <li class="breadcrumb-item active" aria-current="page">${escapeHtml(article.judul)}</li>
         </ol>
       </nav>
 
-      <h1 class="fw-bold mb-3">${article.judul}</h1>
+      <h1 class="fw-bold mb-3">${escapeHtml(article.judul)}</h1>
 
       <div class="text-muted small mb-4 pb-2 d-flex align-items-center gap-3">
-        <span><i class="bi bi-calendar3 me-1"></i>${formatDateID(article.tanggal)}</span>
-        ${article.penulis ? `<span><i class="bi bi-person me-1"></i>${article.penulis}</span>` : ''}
+        <span><i class="bi bi-calendar3 me-1"></i>${escapeHtml(formatDateID(article.tanggal))}</span>
+        ${article.penulis ? `<span><i class="bi bi-person me-1"></i>${escapeHtml(article.penulis)}</span>` : ''}
       </div>
 
       <div class="mb-4 text-center">
-        <img src="${article.gambar || '/assets/images/image-placeholder.svg'}" class="img-fluid rounded shadow-sm w-100" alt="${article.judul}" style="max-height: 500px; object-fit: cover;">
+        <img src="${safeUrl(article.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded shadow-sm w-100" alt="${escapeHtml(article.judul)}" style="max-height: 500px; object-fit: cover;">
       </div>
 
       <div class="text-body lh-lg fs-6">
