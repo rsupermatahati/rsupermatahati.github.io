@@ -12,23 +12,6 @@ function openCenteredWindow(url) {
     );
 }
 
-function toggleIcon(button) {
-    const icon = button.querySelector("i");
-    const text = button.querySelector(".toggle-text");
-    const isExpanded = button.getAttribute("aria-expanded") === "true";
-    if (isExpanded) {
-        icon.classList.replace("bi-chevron-down", "bi-chevron-up");
-        text.textContent = "Hide";
-    } else {
-        icon.classList.replace("bi-chevron-up", "bi-chevron-down");
-        text.textContent = "More";
-    }
-}
-
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
 function initPopup() {
     document.querySelectorAll(".open-popup").forEach(btn => {
         btn.addEventListener("click", e => {

@@ -165,7 +165,7 @@ body {
     font-weight: 400 !important;
     line-height: 1.5 !important;
     color: var(--bs-body-color) !important;
-    background-color: var(--bs-body-bg) !important;
+    background-color: var(--bs-tertiary-bg) !important;
     border: var(--bs-border-width) solid var(--bs-border-color) !important;
     border-radius: var(--bs-border-radius) !important;
     cursor: pointer !important;
@@ -173,7 +173,7 @@ body {
 }
 
 .goog-te-gadget-simple:hover {
-    background-color: var(--bs-tertiary-bg) !important;
+    background-color: var(--bs-secondary-bg) !important;
 }
 
 .goog-te-gadget-simple:focus-within {
@@ -222,12 +222,11 @@ body {
 }
 
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[aria-hidden="true"]::after {
-    content: "";
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-right: 2px solid var(--bs-secondary-color);
-    border-bottom: 2px solid var(--bs-secondary-color);
-    transform: rotate(45deg);
-    margin-top: -0.2rem;
+    content: "\F229";
+    font-family: "bootstrap-icons" !important;
+    font-style: normal;
+    font-weight: normal !important;
+    line-height: 1;
+    color: var(--bs-secondary-color);
+    font-size: 1rem;
 }
