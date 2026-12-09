@@ -86,39 +86,59 @@
   <nav id="nav"></nav>
 
   <main>
-    <div class="w-100 h-100 position-relative d-flex justify-content-center align-items-end align-items-xl-center"
-      style="min-height: 720px; background-image: url(/assets/images/phx.jpg); background-size: cover; background-position: center; background-repeat: no-repeat;">
-      <div id="carouselbg" class="w-100 h-100 z-0 position-absolute bg-body bg-opacity-50 d-none"></div>
-      <div class="container position-relative z-3 py-5 py-xl-1">
-        <div class="row">
-          <div
-            class="col-12 col-xl-6 order-last order-lg-first d-flex justify-content-start align-items-center">
-            <div class="card border-0 rounded-4"
-              style="background-color: rgba(var(--bs-black-rgb), 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
-              <div class="card-body py-4 px-3 px-lg-4 text-white">
-                <h6
-                  class="bg-success-subtle border border-success text-success-emphasis px-4 py-2 rounded-pill position-absolute top-0 translate-middle-y">
-                  RSU Permata Hati</h6>
-                <h1 class="fw-bold fst-italic mt-3 display-4">"Care With Love"</h1>
-                <p>Semua elemen pelayanan RSU Permata Hati baik dari konsultan, dokter spesialis, dokter
-                  umum, perawat dan bidan serta tim paramedis selalu berkomitmen memberikan pelayanan terbaik dari hati
-                  untuk menjamin kualitas & kepuasan pelayanan yang anda peroleh.</p>
-                <div class="d-flex flex-wrap w-100 mt-4 gap-2">
-                  <a href="https://wa.me/+6282236668828" type="button" title="Pendaftaran via WhatsApp"
-                    class="btn btn-success rounded-pill fw-medium px-4 py-2 py-lg-3" target="_blank"
-                    rel="noopener noreferrer">
-                    <span><i class="bi bi-whatsapp me-2"></i>Buat Janji</span>
-                  </a>
-                  <a href="/pages/jadwal-dokter/" type="button" title="Pendaftaran via WhatsApp"
-                    class="btn btn-outline-success bg-body link-success rounded-pill fw-medium px-4 py-2 py-lg-3">
-                    <span>Jadwal Poliklinik<i class="bi bi-arrow-right ms-1"></i></span>
-                  </a>
+    <div class="container-fluid p-0">
+      <div id="carousel01" class="carousel slide carousel-fade position-relative z-0" data-bs-ride="carousel"
+        data-bs-pause="false">
+        <div class="carousel-inner position-absolute top-0 start-0 w-100 h-100 z-1">
+          <div class="carousel-item active h-100">
+            <img src="/assets/images/ph.jpg" class="w-100 h-100 carouselimg" alt="img" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="/assets/images/ugd.jpg" class="w-100 h-100 carouselimg" alt="img" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="/assets/images/ugd-01.jpg" class="w-100 h-100 carouselimg" alt="img" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="/assets/images/ambulance-ugd.jpg" class="w-100 h-100 carouselimg" alt="img" />
+          </div>
+        </div>
+
+        <div class="bg-fade-right position-absolute top-0 start-0 w-100 h-100 z-2"></div>
+
+        <div class="position-relative py-5 z-3">
+          <div class="container-xxl py-0 py-lg-5">
+            <div class="row">
+              <div class="col-12 col-md-10 col-lg-8 col-xl-6 d-flex justify-content-start align-items-end"
+                style="min-height: 50vh;">
+                <div class="card border-0 rounded-4" style="background-color: rgba(var(--bs-black-rgb), 0);"
+                  data-aos="fade-up" data-aos-offset="1" data-aos-duration="750">
+                  <div class="card-body py-4 px-3 px-lg-4">
+                    <h6
+                      class="bg-success-subtle border border-success text-success-emphasis px-4 py-2 rounded-pill position-absolute top-0 translate-middle-y">
+                      RSU Permata Hati</h6>
+                    <h1 class="fw-bold fst-italic mt-3 display-4">"Care With Love"</h1>
+                    <p class="fw-normal" style="font-size: 1rem;">Semua elemen pelayanan RSU Permata Hati baik dari
+                      konsultan, dokter
+                      spesialis, dokter
+                      umum, perawat dan bidan serta tim paramedis selalu berkomitmen memberikan pelayanan terbaik
+                      dari hati
+                      untuk menjamin kualitas & kepuasan pelayanan yang anda peroleh.</p>
+                    <div class="d-flex flex-wrap w-100 mt-4 gap-2">
+                      <a href="https://wa.me/+6282236668828" type="button" title="Pendaftaran via WhatsApp"
+                        class="btn btn-success rounded-pill fw-medium px-4 py-2 py-lg-3" target="_blank"
+                        rel="noopener noreferrer">
+                        <span><i class="bi bi-whatsapp me-2"></i>Buat Janji</span>
+                      </a>
+                      <a href="/pages/jadwal-dokter/" type="button" title="Pendaftaran via WhatsApp"
+                        class="btn btn-outline-success bg-body link-success rounded-pill fw-medium px-4 py-2 py-lg-3">
+                        <span>Jadwal Poliklinik<i class="bi bi-arrow-right ms-1"></i></span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="col-12 col-xl-6 h-100 order-first order-lg-last">
-            <div class="visually-hidden"></div>
           </div>
         </div>
       </div>
@@ -127,7 +147,8 @@
     <div class="container margintop">
       <div class="row row-cols-1 row-cols-xl-3 g-4">
         <div class="col">
-          <div class="card bg-body-tertiary border border-secondary border-opacity-10 h-100 rounded-4">
+          <div class="card bg-body-tertiary border border-secondary border-opacity-10 h-100 rounded-4"
+            data-aos="fade-down" data-aos-offset="1" data-aos-duration="500">
             <div class="card-body">
               <div class="d-flex gap-2">
                 <div class="d-flex justify-content-center align-items-start p-3">
@@ -146,7 +167,8 @@
           </div>
         </div>
         <div class="col">
-          <div class="card bg-body-tertiary border border-secondary border-opacity-10 h-100 rounded-4">
+          <div class="card bg-body-tertiary border border-secondary border-opacity-10 h-100 rounded-4"
+            data-aos="fade-down" data-aos-offset="1" data-aos-duration="500">
             <div class="card-body">
               <div class="d-flex gap-2">
                 <div class="d-flex justify-content-center align-items-start p-3">
@@ -171,7 +193,8 @@
           </div>
         </div>
         <div class="col">
-          <div class="card bg-body-tertiary border border-secondary border-opacity-10 h-100 rounded-4">
+          <div class="card bg-body-tertiary border border-secondary border-opacity-10 h-100 rounded-4"
+            data-aos="fade-down" data-aos-offset="1" data-aos-duration="500">
             <div class="card-body">
               <div class="d-flex gap-2">
                 <div class="d-flex justify-content-center align-items-start p-3">
@@ -404,7 +427,128 @@
     <div class="container">
       <div class="row row-cols-1 px-xxl-0 mt-5 mb-3 text-center">
         <div class="col">
-          <h1 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Poliklinik RSU Permata
+          <h1 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Fasilitas & Layanan
+          </h1>
+          <p data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Fasilitas Pendukung dan Layanan Kesehatan di
+            RSU Permata Hati</p>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 pb-4">
+        <div class="col">
+          <a href="/pages/ugd" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div
+                  class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 mb-3"
+                  style="width: 56px; height: 56px;">
+                  <i class="bi bi-heart-pulse-fill fs-3"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-2">UGD 24 Jam</h5>
+                <p class="card-text text-body-secondary mb-0">
+                  Penanganan kegawatdaruratan medis cepat dan siaga 24 jam setiap hari.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="/pages/poliklinik" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div
+                  class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 mb-3"
+                  style="width: 56px; height: 56px;">
+                  <i class="bi bi-clipboard2-pulse-fill fs-3"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-2">Poliklinik</h5>
+                <p class="card-text text-body-secondary mb-0">
+                  Konsultasi dan pemeriksaan rawat jalan bersama dokter umum serta spesialis.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="/pages/rawat-inap" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div
+                  class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 mb-3"
+                  style="width: 56px; height: 56px;">
+                  <i class="bi bi-hospital-fill fs-3"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-2">Rawat Inap</h5>
+                <p class="card-text text-body-secondary mb-0">
+                  Fasilitas ruang perawatan yang nyaman dengan pemantauan medis berkelanjutan.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="/pages/farmasi" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div
+                  class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 mb-3"
+                  style="width: 56px; height: 56px;">
+                  <i class="bi bi-capsule fs-3"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-2">Farmasi</h5>
+                <p class="card-text text-body-secondary mb-0">
+                  Penyediaan obat-obatan lengkap dan konsultasi penggunaan obat oleh apoteker.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="/pages/laboratorium" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div
+                  class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 mb-3"
+                  style="width: 56px; height: 56px;">
+                  <i class="bi bi-droplet-half fs-3"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-2">Laboratorium</h5>
+                <p class="card-text text-body-secondary mb-0">
+                  Pemeriksaan sampel darah, urin, dan diagnostik klinis yang akurat dan cepat.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="/pages/radiologi" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div
+                  class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 mb-3"
+                  style="width: 56px; height: 56px;">
+                  <i class="bi bi-activity fs-3"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-2">Radiologi</h5>
+                <p class="card-text text-body-secondary mb-0">
+                  Layanan pencitraan medis seperti Rontgen dan USG untuk menunjang diagnosis.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row row-cols-1 px-xxl-0 mt-5 mb-3 text-center">
+        <div class="col">
+          <h1 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Dokter RSU Permata
             Hati</h1>
           <p data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Dokter-dokter di Poliklinik RSU
             Permata Hati</p>
@@ -412,9 +556,9 @@
       </div>
       <div class="row row-cols-1 row-cols-lg-3 g-4">
         <div class="col">
-          <div class="card h-100 border-0 bg-body" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+          <div class="card h-100 rounded-4 bg-body" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
             <div class="rounded-4">
-              <img src="/pages/home/dr-indra.jpg" class="border card-img-top rounded-4 viewerjs" alt="..."
+              <img src="/pages/home/dr-indra.jpg" class="card-img-top rounded-top-4 viewerjs" alt="..."
                 style="aspect-ratio: 4/3; object-fit: cover;"
                 onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';" />
             </div>
@@ -427,9 +571,9 @@
           </div>
         </div>
         <div class="col">
-          <div class="card h-100 border-0 bg-body" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+          <div class="card h-100 rounded-4 bg-body" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
             <div class="rounded-4">
-              <img src="/pages/home/dr-arya.jpg" class="border card-img-top rounded-4 viewerjs" alt="..."
+              <img src="/pages/home/dr-arya.jpg" class="card-img-top rounded-top-4 viewerjs" alt="..."
                 style="aspect-ratio: 4/3; object-fit: cover;"
                 onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';" />
             </div>
@@ -442,9 +586,9 @@
           </div>
         </div>
         <div class="col">
-          <div class="card h-100 border-0 bg-body" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+          <div class="card h-100 rounded-4 bg-body" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
             <div class="rounded-4">
-              <img src="/pages/home/dr-yunita.jpg" class="border card-img-top rounded-4 viewerjs" alt="..."
+              <img src="/pages/home/dr-yunita.jpg" class="card-img-top rounded-top-4 viewerjs" alt="..."
                 style="aspect-ratio: 4/3; object-fit: cover;"
                 onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';" />
             </div>

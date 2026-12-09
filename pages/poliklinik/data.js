@@ -81,14 +81,15 @@ function renderPoli(rawData, mainContainer) {
     let doctorCardsHTML = "";
 
     poli.dokter.forEach((dokter) => {
-      doctorCardsHTML += `
-        <div class="col">
+    doctorCardsHTML += `
+      <div class="col">
+        <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(dokter.nama)}" class="text-decoration-none text-body">
           <div class="card h-100 rounded-4 bg-body-tertiary">
             <img src="${dokter.foto}" 
                 loading="lazy" 
                 decoding="async" 
                 onerror="this.onerror=null; this.src='/assets/images/image-placeholder.svg';" 
-                class="card-img-top rounded-top-4 viewerjs" 
+                class="card-img-top rounded-top-4" 
                 alt="${dokter.nama}" 
                 style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center;">
             <div class="card-body text-center">
@@ -96,9 +97,10 @@ function renderPoli(rawData, mainContainer) {
               <p class="card-text text-muted">${dokter.spesialis}</p>
             </div>
           </div>
-        </div>
-      `;
-    });
+        </a>
+      </div>
+    `;
+  });
 
     masterHTML += `
       <div class="poli-section mb-5">

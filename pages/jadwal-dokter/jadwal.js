@@ -13,6 +13,13 @@ function initJadwalDokter() {
     var hariEl = document.getElementById("hariSelect");
     var resetEl = document.getElementById("resetBtn");
 
+    // 1. Ambil parameter ?dokter=... dari URL dan isi ke search box
+    var urlParams = new URLSearchParams(window.location.search);
+    var dokterParam = urlParams.get("dokter");
+    if (dokterParam && searchEl) {
+        searchEl.value = dokterParam;
+    }
+
     tampilkanHariIni();
 
     if (searchEl) searchEl.addEventListener("input", renderGroupedJadwal);
@@ -23,6 +30,12 @@ function initJadwalDokter() {
             if (searchEl) searchEl.value = "";
             if (poliEl) poliEl.value = "";
             if (hariEl) hariEl.value = "";
+
+            // 2. Opsional: Hapus query ?dokter= dari address bar saat di-reset
+            if (window.location.search) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
             renderGroupedJadwal();
         });
     }
