@@ -27,18 +27,13 @@ const setTheme = theme => {
 const updateLogo = theme => {
   const logolight = document.getElementById('logolight')
   const logodark = document.getElementById('logodark')
-  const carouselbg = document.getElementById('carouselbg')
 
   if (theme === 'dark') {
     logolight?.classList.add('d-none')
     logodark?.classList.remove('d-none')
-    carouselbg?.classList.add('d-block')
-    carouselbg?.classList.remove('d-none')
   } else {
     logolight?.classList.remove('d-none')
     logodark?.classList.add('d-none')
-    carouselbg?.classList.add('d-none')
-    carouselbg?.classList.remove('d-block')
   }
 }
 
