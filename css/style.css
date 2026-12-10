@@ -334,6 +334,18 @@ body {
     overflow: scroll;
 }
 
+/* Embed (YouTube, Maps, sosial media) di dalam artikel */
+#article-detail-container iframe {
+    max-width: 100%;
+    border: 0;
+}
+
+/* Iframe tanpa atribut width (umumnya embed YouTube) dibuat responsif 16:9 */
+#article-detail-container iframe:not([width]) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
 .img-4x3-cover {
     aspect-ratio: 4/3;
     object-fit: cover;
