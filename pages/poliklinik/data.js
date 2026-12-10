@@ -104,9 +104,9 @@ function renderPoli(rawData, mainContainer) {
 
     masterHTML += `
       <div class="poli-section mb-5">
-        <div class="border-start border-success border-4 bg-body-tertiary rounded-4 p-3 mb-3">
-          <h3 class="text-success">${escapeHtml(poli.nama)}</h3>
-          <h6 class="text-muted">${escapeHtml(poli.deskripsi)}</h6>
+        <div class="border-bottom mb-3">
+          <h5 class="text-body">${escapeHtml(poli.nama)}</h5>
+          <h6 class="text-muted small">${escapeHtml(poli.deskripsi)}</h6>
         </div>
         <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3 py-2">
           ${doctorCardsHTML}
