@@ -104,7 +104,7 @@ function renderPoli(rawData, mainContainer) {
 
     masterHTML += `
       <div class="poli-section mb-5">
-        <div class="border-start border-success border-4 ps-3">
+        <div class="border-start border-success border-4 bg-body-tertiary rounded-4 p-3 mb-3">
           <h3 class="text-success">${escapeHtml(poli.nama)}</h3>
           <h6 class="text-muted">${escapeHtml(poli.deskripsi)}</h6>
         </div>
