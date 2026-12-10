@@ -63,17 +63,21 @@ body {
 .dropdown-menu {
     padding: 0.5rem;
     border-radius: var(--bs-border-radius);
+    --bs-dropdown-link-active-bg: var(--bs-success);
+    --bs-dropdown-link-active-color: var(--bs-light);
 }
 
-.dropdown-menu .dropdown-item:hover {
-    background-color: rgba(var(--bs-success-rgb), 0.15);
+.dropdown-item {
     border-radius: var(--bs-border-radius);
 }
 
-.dropdown-menu .dropdown-item:focus {
+.dropdown-menu .dropdown-item:not(.active):hover {
+    background-color: rgba(var(--bs-success-rgb), 0.15);
+}
+
+.dropdown-menu .dropdown-item:not(.active):focus {
     background-color: rgba(var(--bs-success-rgb), 0.5);
     color: var(--bs-emphasis-color);
-    border-radius: var(--bs-border-radius);
 }
 
 .sponsor {
