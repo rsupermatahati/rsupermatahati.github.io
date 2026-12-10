@@ -230,3 +230,26 @@ body {
     color: var(--bs-secondary-color);
     font-size: 1rem;
 }
+
+.placeholder-h-20rem { height: 20rem; }
+.icon-box-56 { width: 56px; height: 56px; }
+.icon-box-48 { width: 48px; height: 48px; }
+.icon-box-44 { width: 44px; height: 44px; }
+.icon-3rem-lh0 { width: 3rem; height: 3rem; line-height: 0; }
+.img-h-40 { height: 40px; }
+.w-3rem { width: 3rem; }
+.fs-1rem { font-size: 1rem; }
+.fs-2rem { font-size: 2rem; }
+.fs-4rem-bold-lh0 { font-size: 4rem; font-weight: bold; line-height: 0; }
+.lh-0 { line-height: 0; }
+.z-9999 { z-index: 9999; }
+.backdrop-blur { backdrop-filter: blur(5px); }
+.logo-8rem-overlap { width: 8rem; margin-top: -4rem; }
+.min-h-50vh { min-height: 50vh; }
+.min-h-400px { min-height: 400px; }
+.max-w-720-center { max-width: 720px; margin-left: auto; margin-right: auto; }
+.bg-black-transparent { background-color: rgba(var(--bs-black-rgb), 0); }
+.fb-iframe { border: 1px; overflow: scroll; }
+.img-4x3-cover { aspect-ratio: 4/3; object-fit: cover; }
+.img-6x4-cover-top { aspect-ratio: 6/4; object-fit: cover; object-position: 50% 0%; }
+.img-1x1-cover-top { aspect-ratio: 1/1; object-fit: cover; object-position: 50% 0%; }

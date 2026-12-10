@@ -18,7 +18,7 @@ function initPWA() {
 
     // Tampilkan banner kustom jika belum pernah ditutup oleh user
     if (!sessionStorage.getItem('pwa_banner_dismissed')) {
-      installBanner.style.display = 'block';
+      installBanner.classList.remove('pwa-banner--hidden');
     }
   });
 
@@ -35,19 +35,19 @@ function initPWA() {
 
     // Clean up
     deferredPrompt = null;
-    installBanner.style.display = 'none';
+    installBanner.classList.add('pwa-banner--hidden');
   });
 
   // 3. Tutup banner sementara
   closeBtn.addEventListener('click', () => {
-    installBanner.style.display = 'none';
+    installBanner.classList.add('pwa-banner--hidden');
     // Simpan status di session agar tidak mengganggu terus saat navigasi
     sessionStorage.setItem('pwa_banner_dismissed', 'true');
   });
 
   // 4. Deteksi jika aplikasi berhasil di-install
   window.addEventListener('appinstalled', () => {
-    installBanner.style.display = 'none';
+    installBanner.classList.add('pwa-banner--hidden');
     deferredPrompt = null;
     console.log('PWA berhasil ditambahkan ke Home Screen.');
   });

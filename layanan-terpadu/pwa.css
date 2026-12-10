@@ -69,3 +69,11 @@
 .btn-close:hover {
   color: #475569;
 }
+
+.lh-0 { line-height: 0; }
+.fs-2rem { font-size: 2rem; }
+.z-9999 { z-index: 9999; }
+.icon-3rem-lh0 { width: 3rem; height: 3rem; line-height: 0; }
+.logo-8rem-overlap { width: 8rem; margin-top: -4rem; }
+.max-w-720-center { max-width: 720px; margin-left: auto; margin-right: auto; }
+.pwa-banner--hidden { display: none; }
