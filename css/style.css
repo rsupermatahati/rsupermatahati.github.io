@@ -29,7 +29,8 @@ body {
 }
 
 .bg-fade-right {
-    background: linear-gradient(to right, rgba(var(--bs-secondary-bg-rgb), 0.9) 35%, rgba(var(--bs-secondary-bg-rgb), 0) 100%);
+    background: rgba(var(--bs-black-rgb), 0.7);
+    background: linear-gradient(50deg, rgba(var(--bs-black-rgb), 0.7) 25%, rgba(var(--bs-black-rgb), 0) 95%);
 }
 
 .margintop {
@@ -315,8 +316,8 @@ body {
     margin-top: -4rem;
 }
 
-.min-h-50vh {
-    min-height: 50vh;
+.min-h-540px {
+    min-height: 540px;
 }
 
 .min-h-400px {
