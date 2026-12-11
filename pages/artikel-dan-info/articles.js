@@ -274,7 +274,7 @@ async function initArticleDetail() {
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb small">
           <li class="breadcrumb-item"><a href="/" class="link-success">Beranda</a></li>
-          <li class="breadcrumb-item"><a href="/pages/artikel-dan-info/index.html" class="link-success">Artikel & Info</a></li>
+          <li class="breadcrumb-item"><a href="/pages/artikel-dan-info/index.html" class="link-success">Artikel & Informasi</a></li>
           <li class="breadcrumb-item active" aria-current="page">${escapeHtml(article.judul)}</li>
         </ol>
       </nav>
@@ -287,7 +287,7 @@ async function initArticleDetail() {
       </div>
 
       <div class="mb-4 text-center">
-        <img src="${safeUrl(article.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded shadow-sm w-100" alt="${escapeHtml(article.judul)}" style="max-height: 500px; object-fit: cover;">
+        <img src="${safeUrl(article.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded shadow-sm w-100 h-100 viewerjs" alt="${escapeHtml(article.judul)}">
       </div>
 
       <div class="text-body lh-lg fs-6">
@@ -303,6 +303,6 @@ async function initArticleDetail() {
 
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<div class="alert alert-danger">Artikel tidak ditemukan. <a href="/pages/artikel-dan-info/index.html">Kembali</a>.</div>`;
+    container.innerHTML = `<div class="alert alert-danger">Artikel tidak ditemukan. <a href="/pages/artikel-dan-info">Kembali</a>.</div>`;
   }
 }
