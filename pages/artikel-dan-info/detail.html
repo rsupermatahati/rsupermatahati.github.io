@@ -209,16 +209,25 @@
         if (typeof initPopup === 'function') initPopup();
         if (typeof translateInit === 'function') translateInit();
         AOS.init();
-        if (typeof initArticleDetail === 'function') initArticleDetail();
-        const allimages = document.querySelectorAll('.viewerjs');
-        allimages.forEach(image => {
-          new Viewer(image, {
-            navbar: false,
-            toolbar: false,
-            title: false,
-            tooltip: false,
+
+        function initViewerJs() {
+          document.querySelectorAll('.viewerjs').forEach(image => {
+            new Viewer(image, {
+              navbar: false,
+              toolbar: false,
+              title: false,
+              tooltip: false,
+            });
           });
-        });
+        }
+
+        if (typeof initArticleDetail === 'function') {
+          // Artikel bisa dimuat lewat fetch (mis. dibuka dari beranda), jadi
+          // pasang ViewerJS setelah konten selesai dirender.
+          Promise.resolve(initArticleDetail()).finally(initViewerJs);
+        } else {
+          initViewerJs();
+        }
       });
     });
   </script>
