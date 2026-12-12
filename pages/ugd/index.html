@@ -168,15 +168,19 @@
         if (typeof initPopup === 'function') initPopup(); 
         if (typeof translateInit === 'function') translateInit(); 
         AOS.init();
-        const allimages = document.querySelectorAll('.viewerjs');
-        allimages.forEach(image => {
-          new Viewer(image, {
-            navbar: false,
+        const ugdGallery = document.getElementById('ugd-gallery');
+        if (ugdGallery) {
+          new Viewer(ugdGallery, {
+            navbar: true,
             toolbar: false,
             title: false,
             tooltip: false,
+            navigation: true,
+            loop: true,
+            keyboard: true,
+            transition: true,
           });
-        });
+        }
       });
     });
   </script>
