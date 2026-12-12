@@ -145,6 +145,142 @@ async function initArticles(page = 1) {
   }
 }
 
+// 1b. Artikel terbaru untuk beranda (default: 3 artikel) + cache 5 menit
+const LATEST_ARTICLES_LIMIT = 3;
+const LATEST_ARTICLES_CACHE_PREFIX = 'articles_latest_';
+
+// Helper: Ambil cache artikel terbaru beranda (maksimal 5 menit)
+function getCachedLatestArticles(limit) {
+  const key = LATEST_ARTICLES_CACHE_PREFIX + limit;
+  const sessionData = sessionStorage.getItem(key);
+  if (!sessionData) return null;
+
+  try {
+    const { timestamp, data } = JSON.parse(sessionData);
+    if ((Date.now() - timestamp) > ARTICLE_CACHE_TTL) {
+      sessionStorage.removeItem(key); // Hapus jika sudah > 5 menit
+      return null;
+    }
+    return data;
+  } catch (e) {
+    sessionStorage.removeItem(key);
+    return null;
+  }
+}
+
+// Helper: Simpan cache artikel terbaru beranda beserta timestamp
+function setCachedLatestArticles(limit, data) {
+  sessionStorage.setItem(LATEST_ARTICLES_CACHE_PREFIX + limit, JSON.stringify({
+    timestamp: Date.now(),
+    data: data
+  }));
+}
+
+function renderLatestArticles(articles, grid) {
+  if (!grid) return;
+
+  if (!articles || articles.length === 0) {
+    grid.innerHTML = '<div class="col-12"><p class="text-muted">Belum ada artikel.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = articles.map(item => {
+    const detailUrl = `/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}`;
+    return `
+      <div class="col">
+        <div class="card h-100 bg-body-tertiary rounded-4" data-aos="fade-up" data-aos-offset="1"
+          data-aos-duration="500">
+          <a href="${detailUrl}">
+            <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}"
+              class="img-4x3-cover card-img-top rounded-top-4" alt="${escapeHtml(item.judul)}"
+              onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
+          </a>
+          <div class="card-body d-flex flex-column">
+            <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${escapeHtml(formatDateID(item.tanggal))}</small>
+            <a href="${detailUrl}" class="link-body-emphasis text-decoration-none">
+              <h5 class="card-title fw-bold mt-2">${escapeHtml(item.judul)}</h5>
+            </a>
+            <p class="card-text text-body">${escapeHtml(makeExcerpt(item.isi, 100))}</p>
+            <a href="${detailUrl}" class="link-success fw-bold text-decoration-none mt-auto">
+              Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Elemen baru ditambahkan setelah AOS.init(), jadi pindai ulang agar animasi berjalan.
+  if (typeof AOS !== 'undefined' && typeof AOS.refreshHard === 'function') AOS.refreshHard();
+}
+
+async function initLatestArticles(limit = LATEST_ARTICLES_LIMIT) {
+  const container = document.getElementById('list-artikel-baru');
+  if (!container) return;
+
+  const placeholder = Array.from({ length: limit }).map(() => `
+    <div class="col">
+      <div class="card h-100 border-0 bg-body-tertiary rounded-4">
+        <div class="placeholder placeholder-lg rounded-top-4 w-100" style="height: 12rem;"></div>
+        <div class="card-body">
+          <div class="placeholder-glow">
+            <span class="placeholder col-6"></span>
+            <span class="placeholder col-12 placeholder-lg mt-2"></span>
+            <span class="placeholder col-10"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Cek cache 5 menit sebelum melakukan request ke Apps Script
+  const cachedArticles = getCachedLatestArticles(limit);
+
+  // Placeholder hanya tampil jika cache tidak ada / sudah kedaluwarsa
+  container.innerHTML = `
+    <div class="container mt-5">
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
+        <div class="text-center">
+          <h2 class="text-success mb-1" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+            Artikel &amp; Informasi Terbaru
+          </h2>
+          <p class="text-body mb-0" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+            Informasi kesehatan dari RSU Permata Hati
+          </p>
+        </div>
+      </div>
+      <div id="list-artikel-baru-grid" class="row row-cols-1 row-cols-md-3 g-4">
+        ${cachedArticles === null ? placeholder : ''}
+      </div>
+    </div>
+  `;
+
+  const grid = document.getElementById('list-artikel-baru-grid');
+
+  if (cachedArticles !== null) {
+    renderLatestArticles(cachedArticles, grid);
+    return; // Langsung tampilkan tanpa fetch
+  }
+
+  try {
+    const res = await fetch(`${ARTIKEL_API_URL}?page=1&limit=${limit}`);
+    if (!res.ok) throw new Error('Gagal mengambil data artikel');
+
+    const responseData = await res.json();
+    const articles = responseData.data || [];
+
+    // Simpan ke cache beserta timestamp saat ini
+    setCachedLatestArticles(limit, articles);
+
+    renderLatestArticles(articles, grid);
+  } catch (err) {
+    console.error(err);
+    if (grid) {
+      grid.innerHTML = '<div class="col-12"><p class="text-danger">Gagal memuat artikel.</p></div>';
+    }
+  }
+}
+
 function renderArticles(articles) {
   const listContainer = document.getElementById('article-list');
 

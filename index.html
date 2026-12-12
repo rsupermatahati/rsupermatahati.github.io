@@ -719,8 +719,8 @@
     <div class="container">
       <div class="row row-cols-1 px-xxl-0 mt-5 mb-3 text-center">
         <div class="col">
-          <h1 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Dokter RSU Permata
-            Hati</h1>
+          <h2 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Dokter RSU Permata
+            Hati</h2>
           <p data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">Dokter-dokter di Poliklinik RSU
             Permata Hati</p>
         </div>
@@ -783,12 +783,22 @@
 
     <div class="py-2 mt-5 bg-body-tertiary"></div>
 
+    <div id="list-artikel-baru"></div>
+    <div class="container">
+      <div class="d-grid d-lg-flex justify-content-lg-center mt-3">
+        <a class="btn btn-outline-success px-5 py-3 fw-bold" type="button" href="/pages/artikel-dan-info"><span>Lihat Semua
+            <i class="bi bi-arrow-right"></i></span></a>
+      </div>
+    </div>
+
+    <div class="py-2 mt-5 bg-body-tertiary"></div>
+
     <div class="bg-body">
       <div class="container mt-5">
         <div class="text-center">
-          <h1 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+          <h2 class="text-success" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
             Youtube RSU Permata Hati
-          </h1>
+          </h2>
           <p data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
             Cari tahu tentang layanan dan informasi kesehatan terbaru dari RSU Permata Hati melalui channel Youtube
             kami.
@@ -801,28 +811,37 @@
           <div class="col-12 col-xl-8 justify-content-center align-content-center">
             <div class="ratio ratio-16x9 rounded-4 overflow-hidden border-0 bg-black" data-aos="fade-up"
               data-aos-offset="1" data-aos-duration="500">
-              <iframe
-                src="https://www.youtube.com/embed/videoseries?si=ZHnJsSFSr9jQwLLg&amp;list=PLmR7rlI1od4xwLJsSW6D58yuEJSLUFIsj"
-                title="YouTube Playlist" allowfullscreen
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-              </iframe>
+              <a class="yt-thumb" href="https://www.youtube.com/playlist?list=PLmR7rlI1od4xwLJsSW6D58yuEJSLUFIsj"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Tonton playlist RSU Permata Hati di YouTube (tab baru)">
+                <img src="https://i.ytimg.com/vi/xt9E9PUkDZY/maxresdefault.jpg"
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/xt9E9PUkDZY/hqdefault.jpg';"
+                  alt="Playlist YouTube RSU Permata Hati" class="w-100 h-100 object-fit-cover" loading="lazy">
+                <span class="yt-thumb-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+              </a>
             </div>
           </div>
           <div class="col-12 col-xl-4 ">
             <div class="d-flex flex-column flex-lg-row flex-xl-column gap-3 gap-lg-3 gap-xl-2">
               <div class="ratio ratio-16x9 rounded-4 overflow-hidden border-0 bg-black" data-aos="fade-up"
                 data-aos-offset="1" data-aos-duration="500">
-                <iframe src="https://www.youtube.com/embed/PnqiRrQ9oV8?si=PFf7fS5s_CfskoKr" title="YouTube Playlist"
-                  allowfullscreen
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-                </iframe>
+                <a class="yt-thumb" href="https://www.youtube.com/watch?v=PnqiRrQ9oV8" target="_blank"
+                  rel="noopener noreferrer" aria-label="Tonton video RSU Permata Hati di YouTube (tab baru)">
+                  <img src="https://i.ytimg.com/vi/PnqiRrQ9oV8/maxresdefault.jpg"
+                    onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/PnqiRrQ9oV8/hqdefault.jpg';"
+                    alt="Video YouTube RSU Permata Hati" class="w-100 h-100 object-fit-cover" loading="lazy">
+                  <span class="yt-thumb-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                </a>
               </div>
               <div class="ratio ratio-16x9 rounded-4 overflow-hidden border-0 bg-black" data-aos="fade-up"
                 data-aos-offset="1" data-aos-duration="500">
-                <iframe src="https://www.youtube.com/embed/2XdsgjiZNAc?si=C4RNaSHAE7tdUOY0" title="YouTube Playlist"
-                  allowfullscreen
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-                </iframe>
+                <a class="yt-thumb" href="https://www.youtube.com/watch?v=2XdsgjiZNAc" target="_blank"
+                  rel="noopener noreferrer" aria-label="Tonton video RSU Permata Hati di YouTube (tab baru)">
+                  <img src="https://i.ytimg.com/vi/2XdsgjiZNAc/maxresdefault.jpg"
+                    onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2XdsgjiZNAc/hqdefault.jpg';"
+                    alt="Video YouTube RSU Permata Hati" class="w-100 h-100 object-fit-cover" loading="lazy">
+                  <span class="yt-thumb-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                </a>
               </div>
             </div>
           </div>
@@ -846,6 +865,8 @@
   <script src="/js/color-modes.js"></script>
   <script src="/js/style.js"></script>
   <script src="/js/translate.js"></script>
+  <script src="/js/sanitize.js"></script>
+  <script src="/pages/artikel-dan-info/articles.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3/dist/aos.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/viewerjs@1.15/dist/viewer.min.js"></script>
   <script>
@@ -881,9 +902,9 @@
         if (typeof initTheme === 'function') initTheme();
         if (typeof initPopup === 'function') initPopup();
         if (typeof translateInit === 'function') translateInit();
+        if (typeof initLatestArticles === 'function') initLatestArticles(3);
         AOS.init();
         initcarousel();
-
         const allimages = document.querySelectorAll('.viewerjs');
         allimages.forEach(image => {
           new Viewer(image, {
