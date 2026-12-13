@@ -249,7 +249,7 @@ async function initLatestArticles(limit = LATEST_ARTICLES_LIMIT) {
           </p>
         </div>
       </div>
-      <div id="list-artikel-baru-grid" class="row row-cols-1 row-cols-md-3 g-4">
+      <div id="list-artikel-baru-grid" class="row row-cols-1 row-cols-lg-3 g-4">
         ${cachedArticles === null ? placeholder : ''}
       </div>
     </div>
