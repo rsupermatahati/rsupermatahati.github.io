@@ -421,3 +421,88 @@ body {
     color: #fff;
     font-size: 2.25rem;
 }
+
+/* Slider "Penawaran Spesial" (Glider.js): 1 kotak per geseran, rasio 1:1 */
+.penawaran-glider .glider {
+    margin: 0 -.5rem;
+}
+
+.penawaran-glider .glider-slide {
+    padding: 0 .5rem;
+    cursor: zoom-in;
+}
+
+.penawaran-glider .glider.drag .glider-slide {
+    cursor: grabbing;
+}
+
+.penawaran-glider .glider-slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--bs-border-radius-lg);
+    background-color: var(--bs-secondary-bg);
+}
+
+.penawaran-glider .glider-slide img:focus-visible {
+    outline: 3px solid var(--bs-success);
+    outline-offset: 3px;
+}
+
+.penawaran-glider .glider-prev,
+.penawaran-glider .glider-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+    border: 1px solid var(--bs-success);
+    border-radius: 50%;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-success);
+    font-size: 1.25rem;
+    line-height: 1;
+    opacity: 1;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.penawaran-glider .glider-prev {
+    left: 1rem;
+}
+
+.penawaran-glider .glider-next {
+    right: 1rem;
+}
+
+.penawaran-glider .glider-prev:hover,
+.penawaran-glider .glider-prev:focus-visible,
+.penawaran-glider .glider-next:hover,
+.penawaran-glider .glider-next:focus-visible {
+    background-color: var(--bs-success);
+    color: var(--bs-white);
+}
+
+.penawaran-glider .glider-prev.disabled,
+.penawaran-glider .glider-next.disabled {
+    opacity: .35;
+}
+
+.penawaran-glider .glider-dots {
+    margin-top: 1rem;
+}
+
+.penawaran-glider .glider-dot {
+    width: .6rem;
+    height: .6rem;
+    margin: 0 .25rem;
+    background-color: var(--bs-secondary-bg);
+}
+
+.penawaran-glider .glider-dot.active {
+    background-color: var(--bs-success);
+    box-shadow: 0 0 0 2px var(--bs-body-bg), 0 0 0 4px var(--bs-success);
+}
