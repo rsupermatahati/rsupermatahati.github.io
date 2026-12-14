@@ -901,10 +901,10 @@
       ]).then(() => {
         if (typeof initTheme === 'function') initTheme();
         if (typeof initPopup === 'function') initPopup();
-        if (typeof translateInit === 'function') translateInit();
         if (typeof initLatestArticles === 'function') initLatestArticles(3);
-        AOS.init();
+        if (typeof translateInit === 'function') translateInit();
         initcarousel();
+        AOS.init();
         const allimages = document.querySelectorAll('.viewerjs');
         allimages.forEach(image => {
           new Viewer(image, {
