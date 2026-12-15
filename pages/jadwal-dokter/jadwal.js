@@ -234,7 +234,7 @@ function initJadwalDokter() {
             return (
                 '<div class="card mb-4">' +
                 '<div class="card-header d-flex justify-content-between align-items-center py-3">' +
-                '<h5 class="mb-0 fw-medium text-success">' + escapeHtml(poliName) + "</h5>" +
+                '<h2 class="h5 mb-0 fw-medium text-success">' + escapeHtml(poliName) + "</h2>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
                 "</div>" +
                 '<div class="card-body p-3">' +

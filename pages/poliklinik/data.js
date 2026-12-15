@@ -93,7 +93,7 @@ function renderPoli(rawData, mainContainer) {
                 alt="${escapeHtml(dokter.nama)}" 
                 style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center;">
             <div class="card-body text-center">
-              <h6 class="card-title">${escapeHtml(dokter.nama)}</h6>
+              <h3 class="h6 card-title">${escapeHtml(dokter.nama)}</h3>
               <p class="card-text text-muted">${escapeHtml(dokter.spesialis)}</p>
             </div>
           </div>
@@ -105,8 +105,8 @@ function renderPoli(rawData, mainContainer) {
     masterHTML += `
       <div class="poli-section mb-5">
         <div class="border-bottom mb-3">
-          <h5 class="text-body">${escapeHtml(poli.nama)}</h5>
-          <h6 class="text-muted small">${escapeHtml(poli.deskripsi)}</h6>
+          <h2 class="h5 text-body">${escapeHtml(poli.nama)}</h2>
+          <p class="h6 text-muted small">${escapeHtml(poli.deskripsi)}</p>
         </div>
         <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3 py-2">
           ${doctorCardsHTML}

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="auto">
+<html lang="id" data-bs-theme="auto">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>RSU Permata Hati</title>
+  <title>Artikel &amp; Informasi | RSU Permata Hati</title>
   <meta name="description"
     content="Menjadikan RSU Permata Hati sebagai Pusat Pelayanan Kesehatan yang Profesional dan Unggul di Wilayah Bali Timur">
   <meta name="keywords" content="Rumah Sakit Umum, Permata Hati, Klungkung">
@@ -130,9 +130,9 @@
 </head>
 
 <body>
-  <div id="wa"></div>
-  <div id="contact"></div>
-  <nav id="nav" class="sticky-top bg-body shadow-sm"></nav>
+  <div id="wa" role="complementary" aria-label="Kontak WhatsApp"></div>
+  <div id="contact" role="region" aria-label="Informasi kontak"></div>
+  <div id="nav" class="sticky-top bg-body shadow-sm"></div>
   <header id="header"></header>
 
   <div class="container">
@@ -140,6 +140,7 @@
       <div class="col-12 col-xl-8 p-0">
         <main id="content" class="container">
           <article class="pe-lg-3" id="article-detail-container">
+            <h1 class="visually-hidden">Artikel &amp; Informasi</h1>
             <div class="placeholder-glow mb-3">
                 <span class="placeholder placeholder-lg rounded col-6"></span>
                 <span class="placeholder placeholder-lg rounded col-6"></span>
@@ -196,39 +197,27 @@
         .catch(error => console.error("Error Layout:", error));
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      Promise.all([
+    document.addEventListener("DOMContentLoaded", async () => {
+      await Promise.all([
         loadLayout("wa", "/components/wa.html"),
         loadLayout("contact", "/components/contact.html"),
         loadLayout("nav", "/components/nav.html"),
         loadLayout("header", "/components/header.html"),
         loadLayout("fb", "/components/fb.html"),
         loadLayout("footer", "/components/footer.html")
-      ]).then(() => {
-        if (typeof initTheme === 'function') initTheme();
-        if (typeof initPopup === 'function') initPopup();
-        if (typeof translateInit === 'function') translateInit();
-        AOS.init();
+      ]);
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof initPopup === 'function') initPopup();
+      if (typeof translateInit === 'function') translateInit();
+      if (typeof AOS !== 'undefined') AOS.init();
 
-        function initViewerJs() {
-          document.querySelectorAll('.viewerjs').forEach(image => {
-            new Viewer(image, {
-              navbar: false,
-              toolbar: false,
-              title: false,
-              tooltip: false,
-            });
-          });
-        }
-
-        if (typeof initArticleDetail === 'function') {
-          // Artikel bisa dimuat lewat fetch (mis. dibuka dari beranda), jadi
-          // pasang ViewerJS setelah konten selesai dirender.
-          Promise.resolve(initArticleDetail()).finally(initViewerJs);
-        } else {
-          initViewerJs();
-        }
-      });
+      if (typeof initArticleDetail === 'function') {
+        // Artikel bisa dimuat lewat fetch (mis. dibuka dari beranda), jadi
+        // pasang ViewerJS setelah konten selesai dirender.
+        Promise.resolve(initArticleDetail()).finally(initViewerImages);
+      } else {
+        initViewerImages();
+      }
     });
   </script>
 </body>

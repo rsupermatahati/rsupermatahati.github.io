@@ -92,7 +92,7 @@ function renderRooms() {
                                 <!-- Daftar Gambar Slide (Tersembunyi) -->
                                 <div class="gallery-list d-none">
                                     ${galleryImages.map((imgUrl, index) => `
-                                        <img src="${imgUrl}" alt="${room.name} - Foto ${index + 1}">
+                                        <img src="${imgUrl}" alt="${room.name} - Foto ${index + 1}" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
                                     `).join('')}
                                 </div>
                             </div>

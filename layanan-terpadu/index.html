@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="auto">
+<html lang="id" data-bs-theme="auto">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>RSU Permata Hati</title>
+  <title>Layanan Terpadu | RSU Permata Hati</title>
   <meta name="description"
     content="Menjadikan RSU Permata Hati sebagai Pusat Pelayanan Kesehatan yang Profesional dan Unggul di Wilayah Bali Timur">
   <meta name="keywords" content="Rumah Sakit Umum, Permata Hati, Klungkung">
@@ -185,8 +185,9 @@
     <div id="carouselbg" class="w-100 h-100 bg-black bg-opacity-50 d-none"></div>
   </div>
   <main class="content w-100 bg-body-tertiary rounded-top-5">
+    <h1 class="visually-hidden">Layanan Terpadu RSU Permata Hati</h1>
     <div class="w-100 d-flex justify-content-center align-items-center">
-      <img src="/icons/logo-500x500.png" alt="logo" class="logo-8rem-overlap bg-body-tertiary rounded-circle border shadow-sm">
+      <img src="/icons/logo-500x500.png" alt="Logo RSU Permata Hati" class="logo-8rem-overlap bg-body-tertiary rounded-circle border shadow-sm" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
     </div>
     <div class="max-w-720-center w-100 px-3 bg-body-tertiary">
       <div class="w-100 text-center px-3 mt-3">
@@ -301,7 +302,7 @@
     </div>
   </main>
 
-  <div id="pwa-install-banner" class="pwa-banner pwa-banner--hidden">
+  <div id="pwa-install-banner" class="pwa-banner pwa-banner--hidden" role="region" aria-label="Pasang aplikasi">
     <div class="pwa-content">
       <div class="pwa-text">
         <strong>Tambahkan ke Layar Utama</strong>
@@ -330,13 +331,12 @@
         .catch(error => console.error("Error Layout:", error));
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      Promise.all([
+    document.addEventListener("DOMContentLoaded", async () => {
+      await Promise.all([
         loadLayout("theme", "theme.html"),
-      ]).then(() => {
-        if (typeof initTheme === 'function') initTheme();
-        if (typeof initPWA === 'function') initPWA();
-      });
+      ]);
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof initPWA === 'function') initPWA();
     });
   </script>
 </body>

@@ -22,6 +22,20 @@ function initPopup() {
     });
 }
 
+// Pasang Viewer.js pada setiap gambar berkelas .viewerjs agar bisa diperbesar.
+function initViewerImages() {
+    if (typeof Viewer === 'undefined') return;
+
+    document.querySelectorAll(".viewerjs").forEach(image => {
+        new Viewer(image, {
+            navbar: false,
+            toolbar: false,
+            title: false,
+            tooltip: false
+        });
+    });
+}
+
 // Inisialisasi Bootstrap tooltip, termasuk elemen dari komponen yang dimuat dinamis (components/*.html)
 function initTooltips(scope) {
     if (!window.bootstrap || !window.bootstrap.Tooltip) return;

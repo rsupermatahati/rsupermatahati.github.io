@@ -198,7 +198,7 @@ function renderLatestArticles(articles, grid) {
           <div class="card-body d-flex flex-column">
             <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${escapeHtml(formatDateID(item.tanggal))}</small>
             <a href="${detailUrl}" class="link-body-emphasis text-decoration-none">
-              <h5 class="card-title fw-bold mt-2">${escapeHtml(item.judul)}</h5>
+              <h3 class="h5 card-title fw-bold mt-2">${escapeHtml(item.judul)}</h3>
             </a>
             <p class="card-text text-body">${escapeHtml(makeExcerpt(item.isi, 100))}</p>
             <a href="${detailUrl}" class="link-success fw-bold text-decoration-none mt-auto">
@@ -239,9 +239,9 @@ async function initLatestArticles(limit = LATEST_ARTICLES_LIMIT) {
   // Placeholder hanya tampil jika cache tidak ada / sudah kedaluwarsa
   container.innerHTML = `
     <div class="container mt-5">
-      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
         <div class="text-center">
-          <h2 class="text-success mb-1" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
+          <h2 class="h1 text-success fw-bold fontgreen mb-2" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
             Artikel &amp; Informasi Terbaru
           </h2>
           <p class="text-body mb-0" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
@@ -294,12 +294,12 @@ function renderArticles(articles) {
       <div class="card h-100 border-0">
         <div class="row g-0 align-items-top">
           <div class="col-md-4">
-            <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded h-100 w-100 border" alt="${escapeHtml(item.judul)}" style="aspect-ratio: 6/4; object-fit: cover; object-position: center; min-height: 180px;">
+            <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded h-100 w-100 border" alt="${escapeHtml(item.judul)}" style="aspect-ratio: 6/4; object-fit: cover; object-position: center; min-height: 180px;" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
           </div>
           <div class="col-md-8">
             <div class="card-body h-100 px-0 px-md-3">
               <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${escapeHtml(formatDateID(item.tanggal))}</small>
-              <a href="/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}" class="link-body-emphasis text-decoration-none"><h4 class="fw-bold mt-1 mb-2">${escapeHtml(item.judul)}</h4></a>
+              <a href="/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}" class="link-body-emphasis text-decoration-none"><h2 class="h4 fw-bold mt-1 mb-2">${escapeHtml(item.judul)}</h2></a>
               <p class="card-text text-body">${escapeHtml(makeExcerpt(item.isi))}</p>
               <a href="/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}" class="link-success mt-auto">
                 Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
@@ -368,7 +368,8 @@ async function initArticleDetail() {
   const articleId = urlParams.get('id');
 
   if (!articleId) {
-    container.innerHTML = `<div class="alert alert-warning">Parameter artikel tidak valid. <a href="/pages/artikel-dan-info/index.html">Kembali</a>.</div>`;
+    container.innerHTML = `<h1 class="h4">Artikel &amp; Informasi</h1>
+      <div class="alert alert-warning">Parameter artikel tidak valid. <a href="/pages/artikel-dan-info/index.html">Kembali</a>.</div>`;
     return;
   }
 
@@ -423,7 +424,7 @@ async function initArticleDetail() {
       </div>
 
       <div class="mb-4 text-center">
-        <img src="${safeUrl(article.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded shadow-sm w-100 h-100 viewerjs" alt="${escapeHtml(article.judul)}">
+        <img src="${safeUrl(article.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded shadow-sm w-100 h-100 viewerjs" alt="${escapeHtml(article.judul)}" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
       </div>
 
       <div class="text-body lh-lg fs-6">
@@ -439,6 +440,7 @@ async function initArticleDetail() {
 
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<div class="alert alert-danger">Artikel tidak ditemukan. <a href="/pages/artikel-dan-info">Kembali</a>.</div>`;
+    container.innerHTML = `<h1 class="h4">Artikel &amp; Informasi</h1>
+      <div class="alert alert-danger">Artikel tidak ditemukan. <a href="/pages/artikel-dan-info">Kembali</a>.</div>`;
   }
 }

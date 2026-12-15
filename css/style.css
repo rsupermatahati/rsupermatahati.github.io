@@ -108,6 +108,27 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
+/* Kelas ukuran heading pada elemen non-heading (mis. <p class="h6"> untuk
+   subjudul) tetap membawa tipografi heading. */
+p.h1,
+p.h2,
+p.h3,
+p.h4,
+p.h5,
+p.h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--bs-heading-color);
+}
+
+/* Judul offcanvas navbar: ukuran setara h5, tetapi tetap memakai tipografi
+   .offcanvas-title bawaan Bootstrap. */
+.offcanvas-title {
+    font-size: 1.25rem;
+}
+
 .bggradient {
     background: rgb(25, 135, 84);
     background: linear-gradient(90deg, rgba(25, 135, 84, 1) 0%, rgba(20, 159, 70, 1) 100%);
@@ -450,8 +471,24 @@ body {
     outline-offset: 3px;
 }
 
+/* Slider "Mitra & Kerjasama" (Glider.js): 2 logo per tampilan, 4 mulai lg */
+.sponsor-glider .glider {
+    margin: 0 -.5rem;
+}
+
+.sponsor-glider .glider-slide {
+    padding: .5rem;
+}
+
+.sponsor-glider .glider-slide .card {
+    height: 100%;
+}
+
+/* Kontrol bersama kedua slider Glider.js (panah & dot) */
 .penawaran-glider .glider-prev,
-.penawaran-glider .glider-next {
+.penawaran-glider .glider-next,
+.sponsor-glider .glider-prev,
+.sponsor-glider .glider-next {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -467,42 +504,54 @@ body {
     font-size: 1.25rem;
     line-height: 1;
     opacity: 1;
+    z-index: 2;
     transition: background-color .2s ease, color .2s ease;
 }
 
-.penawaran-glider .glider-prev {
+.penawaran-glider .glider-prev,
+.sponsor-glider .glider-prev {
     left: 1rem;
 }
 
-.penawaran-glider .glider-next {
+.penawaran-glider .glider-next,
+.sponsor-glider .glider-next {
     right: 1rem;
 }
 
 .penawaran-glider .glider-prev:hover,
 .penawaran-glider .glider-prev:focus-visible,
 .penawaran-glider .glider-next:hover,
-.penawaran-glider .glider-next:focus-visible {
+.penawaran-glider .glider-next:focus-visible,
+.sponsor-glider .glider-prev:hover,
+.sponsor-glider .glider-prev:focus-visible,
+.sponsor-glider .glider-next:hover,
+.sponsor-glider .glider-next:focus-visible {
     background-color: var(--bs-success);
     color: var(--bs-white);
 }
 
 .penawaran-glider .glider-prev.disabled,
-.penawaran-glider .glider-next.disabled {
+.penawaran-glider .glider-next.disabled,
+.sponsor-glider .glider-prev.disabled,
+.sponsor-glider .glider-next.disabled {
     opacity: .35;
 }
 
-.penawaran-glider .glider-dots {
+.penawaran-glider .glider-dots,
+.sponsor-glider .glider-dots {
     margin-top: 1rem;
 }
 
-.penawaran-glider .glider-dot {
+.penawaran-glider .glider-dot,
+.sponsor-glider .glider-dot {
     width: .6rem;
     height: .6rem;
     margin: 0 .25rem;
     background-color: var(--bs-secondary-bg);
 }
 
-.penawaran-glider .glider-dot.active {
+.penawaran-glider .glider-dot.active,
+.sponsor-glider .glider-dot.active {
     background-color: var(--bs-success);
     box-shadow: 0 0 0 2px var(--bs-body-bg), 0 0 0 4px var(--bs-success);
 }
