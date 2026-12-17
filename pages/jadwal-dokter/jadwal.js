@@ -228,7 +228,7 @@ function initJadwalDokter() {
                     }
 
                     var badges = slots.map(function (slot) {
-                        return '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle lh-lg py-1 mb-1" style="font-size: 0.8rem;">' +
+                        return '<span class="badge fw-normal bg-success-subtle text-success-emphasis border border-success-subtle lh-lg py-1 mb-1" style="font-size: 0.8rem;">' +
                             escapeHtml(slot) +
                             "</span>";
                     }).join("<br>");
