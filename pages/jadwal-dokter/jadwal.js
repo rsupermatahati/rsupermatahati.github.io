@@ -166,6 +166,10 @@ function initJadwalDokter() {
         var poliFilter = poliEl ? poliEl.value : "";
         var hariFilter = hariEl ? hariEl.value : "";
 
+        // Nama hari ini (0 = Minggu) untuk highlight kolom hari ini
+        var namaHari = ["minggu", "senin", "selasa", "rabu", "kamis", "jumat", "sabtu"];
+        var hariIni = namaHari[new Date().getDay()];
+
         var filtered = ALL_DATA.filter(function (item) {
             var namaPoli = (item.poli || "Tanpa Poliklinik").trim();
             var namaDokter = (item.dokter || "").trim();
@@ -207,15 +211,24 @@ function initJadwalDokter() {
             var rowsHtml = doctors.map(function (doc) {
                 var dayCols = DAYS.map(function (day) {
                     var slots = (doc.jadwal && doc.jadwal[day]) ? doc.jadwal[day] : [];
-                    var isHighlighted = hariFilter === day;
-                    var tdClass = isHighlighted ? ' class="table-success border-0 bg-opacity-50"' : "";
+                    var isFiltered = hariFilter === day;
+                    var isHariIni = hariIni === day;
+                    var tdClass = "";
+
+                    if (isFiltered) {
+                        // Highlight dari dropdown "pilih hari"
+                        tdClass = ' class="bg-primary bg-opacity-10"';
+                    } else if (isHariIni) {
+                        // Highlight halus untuk kolom hari ini
+                        tdClass = ' class="bg-success bg-opacity-10"';
+                    }
 
                     if (slots.length === 0) {
                         return "<td" + tdClass + '><span class="text-body-secondary">-</span></td>';
                     }
 
                     var badges = slots.map(function (slot) {
-                        return '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle py-2 mb-1">' +
+                        return '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle lh-lg py-1 mb-1" style="font-size: 0.8rem;">' +
                             escapeHtml(slot) +
                             "</span>";
                     }).join("<br>");
@@ -232,24 +245,35 @@ function initJadwalDokter() {
             }).join("");
 
             return (
-                '<div class="card mb-4">' +
-                '<div class="card-header d-flex justify-content-between align-items-center py-3">' +
-                '<h2 class="h5 mb-0 fw-medium text-success">' + escapeHtml(poliName) + "</h2>" +
+                '<div class="card rounded-4 p-0 mb-4">' +
+                '<div class="card-header border-0 rounded-top-4 d-flex justify-content-between align-items-center py-3">' +
+                '<h2 class="h5 mb-0 fw-medium">' + escapeHtml(poliName) + "</h2>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
                 "</div>" +
-                '<div class="card-body p-3">' +
-                '<div class="table-responsive p-0">' +
-                '<table class="table" style="font-size: 0.86rem;">' +
+                '<div class="card-body overflow-hidden px-1 py-0 m-0">' +
+                '<div class="w-100 overflow-auto rounded-bottom-4 p-0 m-0">' +
+                '<table class="table table-jadwal p-0 m-0 rounded-bottom-4">' +
                 '<thead>' +
                 "<tr>" +
                 "<th>Dokter</th>" +
-                "<th>Senin</th>" +
-                "<th>Selasa</th>" +
-                "<th>Rabu</th>" +
-                "<th>Kamis</th>" +
-                "<th>Jumat</th>" +
-                "<th>Sabtu</th>" +
-                "<th>Minggu</th>" +
+                DAYS.map(function (day) {
+                    var isFiltered = hariFilter === day;
+                    var isHariIni = hariIni === day;
+                    var thClass = "";
+
+                    if (isFiltered) {
+                        // Samakan dengan highlight kolom dari dropdown "pilih hari"
+                        thClass = ' class="bg-primary bg-opacity-10"';
+                    } else if (isHariIni) {
+                        // Samakan dengan highlight kolom hari ini
+                        thClass = ' class="bg-success bg-opacity-10"';
+                    }
+
+                    return "<th" + thClass + ">" +
+                        capitalize(day) +
+                        (isHariIni ? '<span class="visually-hidden"> (hari ini)</span>' : "") +
+                        "</th>";
+                }).join("") +
                 "</tr>" +
                 "</thead>" +
                 "<tbody>" + rowsHtml + "</tbody>" +

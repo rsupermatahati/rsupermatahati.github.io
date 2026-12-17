@@ -567,3 +567,8 @@ body {
     background-color: var(--bs-success);
     box-shadow: 0 0 0 2px var(--bs-body-bg), 0 0 0 4px var(--bs-success);
 }
+
+/* Tabel jadwal dokter: hilangkan border bawah baris terakhir */
+.table-jadwal > tbody > tr:last-child > * {
+    border-bottom-width: 0;
+}
