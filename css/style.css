@@ -443,6 +443,18 @@ body {
     font-size: 2.25rem;
 }
 
+/* Sembunyikan scrollbar Glider.js di semua browser (khususnya Firefox) */
+.glider {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.glider::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
 /* Slider "Penawaran Spesial" (Glider.js): 1 kotak per geseran, rasio 1:1 */
 .penawaran-glider .glider {
     margin: 0 -.5rem;
