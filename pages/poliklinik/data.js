@@ -74,46 +74,89 @@ function renderPoli(rawData, mainContainer) {
     }
   });
 
-  let masterHTML = "";
+  let navTabsHTML = "";
+  let tabPanesHTML = "";
 
-  // Loop Mengubah Data Grouping Menjadi Kartu HTML Bootstrap
-  Object.values(poliMap).forEach((poli) => {
+  // Loop Mengubah Data Grouping Menjadi Tab Vertikal & Kartu Dokter Bootstrap
+  Object.values(poliMap).forEach((poli, index) => {
+    const tabId = `poli-tab-${index}`;
+    const paneId = `poli-pane-${index}`;
+    const isActive = index === 0;
+    const activeButtonClass = isActive ? " active" : "";
+    const activePaneClass = isActive ? " active" : "";
+    const ariaSelected = isActive ? "true" : "false";
+
+    navTabsHTML += `
+      <button class="nav-link${activeButtonClass} text-start"
+        id="${tabId}"
+        data-bs-toggle="pill"
+        data-bs-target="#${paneId}"
+        type="button"
+        role="tab"
+        aria-controls="${paneId}"
+        aria-selected="${ariaSelected}">
+        ${escapeHtml(poli.nama)}
+      </button>
+    `;
+
     let doctorCardsHTML = "";
 
     poli.dokter.forEach((dokter) => {
-    doctorCardsHTML += `
-      <div class="col">
-        <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(dokter.nama)}" class="text-decoration-none text-body">
-          <div class="card h-100 rounded-4 bg-body-tertiary">
-            <img src="${safeUrl(dokter.foto, '/assets/images/image-placeholder.svg')}" 
-                loading="lazy" 
-                decoding="async" 
-                onerror="this.onerror=null; this.src='/assets/images/image-placeholder.svg';" 
-                class="card-img-top rounded-top-4" 
-                alt="${escapeHtml(dokter.nama)}" 
-                style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center;">
-            <div class="card-body text-center">
-              <h3 class="h6 card-title">${escapeHtml(dokter.nama)}</h3>
-              <p class="card-text text-muted">${escapeHtml(dokter.spesialis)}</p>
+      doctorCardsHTML += `
+        <div class="col">
+          <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(dokter.nama)}" class="text-decoration-none text-body">
+            <div class="card h-100 rounded-4 bg-body-tertiary">
+              <img src="${safeUrl(dokter.foto, '/assets/images/image-placeholder.svg')}" 
+                  loading="lazy" 
+                  decoding="async" 
+                  onerror="this.onerror=null; this.src='/assets/images/image-placeholder.svg';" 
+                  class="card-img-top rounded-top-4" 
+                  alt="${escapeHtml(dokter.nama)}" 
+                  style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center;">
+              <div class="card-body text-center">
+                <h3 class="h6 card-title">${escapeHtml(dokter.nama)}</h3>
+                <p class="card-text text-muted mb-0">${escapeHtml(dokter.spesialis)}</p>
+              </div>
             </div>
-          </div>
-        </a>
-      </div>
-    `;
-  });
-
-    masterHTML += `
-      <div class="poli-section mb-5">
-        <div class="border-bottom mb-3">
-          <h2 class="h5 text-body">${escapeHtml(poli.nama)}</h2>
-          <p class="h6 text-muted small">${escapeHtml(poli.deskripsi)}</p>
+          </a>
         </div>
-        <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3 py-2">
+      `;
+    });
+
+    tabPanesHTML += `
+      <div class="tab-pane${activePaneClass}"
+        id="${paneId}"
+        role="tabpanel"
+        aria-labelledby="${tabId}"
+        tabindex="0">
+        <div class="border-bottom mb-3 pb-2">
+          <h2 class="h5 text-body mb-1">${escapeHtml(poli.nama)}</h2>
+          <p class="h6 text-muted small mb-0">${escapeHtml(poli.deskripsi)}</p>
+        </div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
           ${doctorCardsHTML}
         </div>
       </div>
     `;
   });
+
+  const masterHTML = `
+    <div class="row g-3 g-lg-4">
+      <div class="col-12 col-md-3">
+        <div class="nav flex-row flex-md-column nav-pills gap-1 poli-tabs"
+          id="poli-tab"
+          role="tablist"
+          aria-orientation="vertical">
+          ${navTabsHTML}
+        </div>
+      </div>
+      <div class="col-12 col-md-9">
+        <div class="tab-content" id="poli-tab-content">
+          ${tabPanesHTML}
+        </div>
+      </div>
+    </div>
+  `;
 
   // Masukkan ke dalam DOM
   mainContainer.innerHTML = masterHTML;
