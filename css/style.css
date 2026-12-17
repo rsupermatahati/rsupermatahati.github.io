@@ -55,7 +55,9 @@ body {
     padding-right: 8px;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--bs-success-text-emphasis);
     background-color: rgba(var(--bs-success-rgb), 0.15);
     border-radius: var(--bs-border-radius);
 }

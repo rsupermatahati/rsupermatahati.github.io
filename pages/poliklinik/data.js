@@ -87,7 +87,7 @@ function renderPoli(rawData, mainContainer) {
     const ariaSelected = isActive ? "true" : "false";
 
     navTabsHTML += `
-      <button class="nav-link${activeButtonClass} text-start"
+      <button class="nav-link${activeButtonClass} text-start rounded"
         id="${tabId}"
         data-bs-toggle="pill"
         data-bs-target="#${paneId}"
@@ -143,7 +143,7 @@ function renderPoli(rawData, mainContainer) {
   const masterHTML = `
     <div class="row g-3 g-lg-4">
       <div class="col-12 col-md-3">
-        <div class="nav flex-row flex-md-column nav-pills gap-1 poli-tabs"
+        <div class="nav flex-row flex-md-column nav-pills bg-body-tertiary rounded p-2 gap-1 poli-tabs"
           id="poli-tab"
           role="tablist"
           aria-orientation="vertical">
@@ -160,14 +160,4 @@ function renderPoli(rawData, mainContainer) {
 
   // Masukkan ke dalam DOM
   mainContainer.innerHTML = masterHTML;
-
-  let allimages = document.querySelectorAll('.viewerjs');
-  allimages.forEach(image => {
-    new Viewer(image, {
-      navbar: false,
-      toolbar: false,
-      title: false,
-      tooltip: false,
-    });
-  });
 }
