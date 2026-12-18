@@ -1,13 +1,15 @@
 @charset "UTF-8";
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 :root {
-    --bs-body-font-family: "Ubuntu", sans-serif;
     --bs-body-font-size: 0.875rem;
 }
 
 *,
-html,
+html {
+    margin: 0;
+    padding: 0;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -82,6 +84,14 @@ body {
     color: var(--bs-emphasis-color);
 }
 
+/* Saat navbar collapse di mobile, dropdown tema tetap overlay
+   supaya baris tombol (tema, translate, Buat Janji) tidak berubah layout. */
+@media (max-width: 991.98px) {
+    .bd-mode-toggle .dropdown-menu {
+        position: absolute !important;
+    }
+}
+
 .sponsor {
     width: 200px;
     height: auto;
@@ -125,23 +135,10 @@ p.h6 {
     color: var(--bs-heading-color);
 }
 
-/* Judul offcanvas navbar: ukuran setara h5, tetapi tetap memakai tipografi
-   .offcanvas-title bawaan Bootstrap. */
-.offcanvas-title {
-    font-size: 1.25rem;
-}
-
+/* Judul offcanvas navbar dihapus: navigasi sekarang memakai collapse Bootstrap. */
 .bggradient {
     background: rgb(25, 135, 84);
     background: linear-gradient(90deg, rgba(25, 135, 84, 1) 0%, rgba(20, 159, 70, 1) 100%);
-}
-
-@media (orientation: portrait) {
-    .imgcard {
-        width: 100%;
-        height: auto;
-    }
-
 }
 
 @media (orientation: portrait) and (max-width: 767px) {
@@ -215,52 +212,86 @@ body {
 .goog-te-gadget-simple {
     display: inline-flex !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    width: 100%;
-    padding: 0.2rem 0.5rem !important;
+    justify-content: center !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
     font-family: inherit !important;
     font-size: 0.9rem !important;
     font-weight: 400 !important;
-    line-height: 1.5 !important;
+    line-height: 1 !important;
     color: var(--bs-body-color) !important;
-    background-color: var(--bs-tertiary-bg) !important;
-    border: var(--bs-border-width) solid var(--bs-border-color) !important;
-    border-radius: var(--bs-border-radius) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     cursor: pointer !important;
-    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+    transition: color 0.15s ease-in-out !important;
 }
 
 .goog-te-gadget-simple:hover {
-    background-color: var(--bs-secondary-bg) !important;
+    background: transparent !important;
+    background-color: transparent !important;
 }
 
 .goog-te-gadget-simple:focus-within {
-    border-color: #86b7fe !important;
     outline: 0 !important;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+    box-shadow: none !important;
 }
 
 .goog-te-gadget-simple img.goog-te-gadget-icon {
     display: none !important;
 }
 
+/* Biar seluruh area tombol bisa diklik, bukan cuma ikonnya */
+.goog-te-gadget-simple > span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed {
     display: flex !important;
     align-items: center !important;
+    justify-content: center !important;
     width: 100% !important;
-    gap: 0.5rem !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    line-height: 1 !important;
     color: var(--bs-body-color) !important;
     text-decoration: none !important;
 }
 
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed::before {
     content: "\F658";
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1.25rem;
+    height: 1.25rem;
     font-family: "bootstrap-icons" !important;
     font-style: normal;
     font-weight: normal !important;
-    line-height: 1;
-    color: var(--bs-secondary-color);
-    font-size: 1rem;
+    line-height: 1 !important;
+    color: var(--bs-emphasis-color);
+    font-size: 1.15rem;
+    transition: color 0.15s ease-in-out;
+}
+
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed:hover::before {
+    color: var(--bs-success-text-emphasis);
+}
+
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed:focus-visible {
+    outline: 2px solid var(--bs-success) !important;
+    outline-offset: -4px !important;
+    border-radius: 50% !important;
 }
 
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span {
@@ -268,25 +299,24 @@ body {
     color: var(--bs-body-color) !important;
 }
 
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[style*="border-left"] {
-    display: none !important;
+/* Sembunyikan teks "Select Language"/nama bahasa secara visual, tetap terbaca screen reader */
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed > span:first-of-type {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
 }
 
+/* Sembunyikan garis pemisah, panah dropdown, dan gambar spacer 1x1 supaya ikon pas di tengah */
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed img,
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[style*="border-left"],
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[aria-hidden="true"] {
-    font-size: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    margin-left: auto !important;
-}
-
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[aria-hidden="true"]::after {
-    content: "\F229";
-    font-family: "bootstrap-icons" !important;
-    font-style: normal;
-    font-weight: normal !important;
-    line-height: 1;
-    color: var(--bs-secondary-color);
-    font-size: 1rem;
+    display: none !important;
 }
 
 .placeholder-h-20rem {
@@ -318,11 +348,6 @@ body {
     height: 56px;
 }
 
-.icon-box-48 {
-    width: 48px;
-    height: 48px;
-}
-
 .icon-box-44 {
     width: 44px;
     height: 44px;
@@ -336,10 +361,6 @@ body {
 
 .img-h-40 {
     height: 40px;
-}
-
-.w-3rem {
-    width: 3rem;
 }
 
 .fs-1rem {

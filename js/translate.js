@@ -29,6 +29,16 @@ function translateInit() {
         }
     }
 
+    // 2b. Add tooltip/label to the icon-only translate button
+    function decorateWidget() {
+        const link = document.querySelector('#google_translate_element .goog-te-gadget-simple a');
+        if (link && !link.dataset.labeled) {
+            link.dataset.labeled = '1';
+            link.title = 'Pilih bahasa';
+            link.setAttribute('aria-label', 'Pilih bahasa');
+        }
+    }
+
     // 3. Run MutationObserver to handle dynamically loaded elements
     const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
@@ -42,6 +52,8 @@ function translateInit() {
                 node.querySelectorAll?.('.skiptranslate, iframe').forEach(fixSkipTranslate);
             }
         }
+
+        decorateWidget();
     });
 
     // Start observing early
@@ -52,6 +64,7 @@ function translateInit() {
 
     // Apply to existing elements
     document.querySelectorAll('.skiptranslate, iframe').forEach(fixSkipTranslate);
+    decorateWidget();
 
     // 4. Load external Google Translate script if missing
     if (!document.getElementById('google-translate-script')) {
