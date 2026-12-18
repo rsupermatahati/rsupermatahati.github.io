@@ -29,7 +29,7 @@ body {
 
 .bg-fade-right {
     background: rgba(var(--bs-black-rgb), 0.7);
-    background: linear-gradient(50deg, rgba(var(--bs-black-rgb), 0.7) 25%, rgba(var(--bs-black-rgb), 0) 95%);
+    background: linear-gradient(50deg, rgba(var(--bs-black-rgb), 0.7) 25%, rgba(var(--bs-black-rgb), 0) 75%);
 }
 
 .margintop {
