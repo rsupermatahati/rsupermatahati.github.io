@@ -188,7 +188,7 @@ function renderLatestArticles(articles, grid) {
     const detailUrl = `/pages/artikel-dan-info/detail.html?id=${encodeURIComponent(item.id)}`;
     return `
       <div class="col">
-        <div class="card h-100 bg-body-tertiary rounded-4" data-aos="fade-up" data-aos-offset="1"
+        <div class="card h-100 border bg-body-tertiary rounded-4" data-aos="fade-up" data-aos-offset="1"
           data-aos-duration="500">
           <a href="${detailUrl}">
             <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}"
@@ -239,7 +239,7 @@ async function initLatestArticles(limit = LATEST_ARTICLES_LIMIT) {
   // Placeholder hanya tampil jika cache tidak ada / sudah kedaluwarsa
   container.innerHTML = `
     <div class="container mt-5">
-      <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
         <div>
           <h2 class="h1 fw-bold text-success fontgreen">Artikel &amp; Informasi Terbaru</h2>
           <p class="mb-0 fs-6 fw-medium">Informasi kesehatan dari RSU Permata Hati</p>
@@ -295,7 +295,7 @@ function renderArticles(articles) {
       <div class="card h-100 border-0">
         <div class="row g-0 align-items-top">
           <div class="col-md-4">
-            <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded h-100 w-100 border" alt="${escapeHtml(item.judul)}" style="aspect-ratio: 6/4; object-fit: cover; object-position: center; min-height: 180px;" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
+            <img src="${safeUrl(item.gambar, '/assets/images/image-placeholder.svg')}" class="img-fluid rounded-4 h-100 w-100 border" alt="${escapeHtml(item.judul)}" style="aspect-ratio: 6/4; object-fit: cover; object-position: center; min-height: 180px;" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
           </div>
           <div class="col-md-8">
             <div class="card-body h-100 px-0 px-md-3">

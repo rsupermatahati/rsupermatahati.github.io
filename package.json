@@ -1,0 +1,25 @@
+{
+  "name": "rsupermatahati.github.io",
+  "version": "1.0.0",
+  "description": "rsupermatahati.com development repository",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rsupermatahati/rsupermatahati.github.io.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rsupermatahati/rsupermatahati.github.io/issues"
+  },
+  "homepage": "https://github.com/rsupermatahati/rsupermatahati.github.io#readme",
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "html-minifier": "^5.5.3",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.51.4"
+  }
+}

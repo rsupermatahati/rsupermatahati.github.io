@@ -245,12 +245,12 @@ function initJadwalDokter() {
             }).join("");
 
             return (
-                '<div class="card rounded-4 p-0 mb-4">' +
+                '<div class="card border rounded-4 p-0 mb-4">' +
                 '<div class="card-header border-0 rounded-top-4 d-flex justify-content-between align-items-center py-3">' +
                 '<h2 class="h5 mb-0 fw-medium">' + escapeHtml(poliName) + "</h2>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
                 "</div>" +
-                '<div class="card-body overflow-hidden px-1 py-0 m-0">' +
+                '<div class="card-body overflow-hidden p-0 m-0">' +
                 '<div class="w-100 overflow-auto rounded-bottom-4 p-0 m-0">' +
                 '<table class="table table-jadwal p-0 m-0 rounded-bottom-4">' +
                 '<thead>' +

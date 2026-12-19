@@ -434,18 +434,6 @@ body {
     object-fit: cover;
 }
 
-.img-6x4-cover-top {
-    aspect-ratio: 6/4;
-    object-fit: cover;
-    object-position: 50% 0%;
-}
-
-.img-1x1-cover-top {
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    object-position: 50% 0%;
-}
-
 /* Thumbnail YouTube: bukan video player, klik membuka YouTube di tab baru */
 .yt-thumb {
     display: block;

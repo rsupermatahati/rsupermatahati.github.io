@@ -1,4 +1,5 @@
 # dir
+node_modules/
 dist/
 .vscode/
 

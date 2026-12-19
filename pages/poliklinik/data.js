@@ -105,7 +105,7 @@ function renderPoli(rawData, mainContainer) {
       doctorCardsHTML += `
         <div class="col">
           <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(dokter.nama)}" class="text-decoration-none text-body">
-            <div class="card h-100 rounded-4 bg-body-tertiary">
+            <div class="card h-100 border rounded-4 bg-body-tertiary">
               <img src="${safeUrl(dokter.foto, '/assets/images/image-placeholder.svg')}" 
                   loading="lazy" 
                   decoding="async" 

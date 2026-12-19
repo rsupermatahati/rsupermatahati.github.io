@@ -75,10 +75,10 @@ function renderRooms() {
                     <div class="row gy-2">
                         <div class="col-12 col-lg-4 col-xxl-3">
                             <!-- Pembungkus Galeri -->
-                            <div class="overflow-hidden bg-body-tertiary border rounded-3 position-relative viewerjs-room-gallery">
+                            <div class="overflow-hidden bg-body-tertiary border rounded-4 position-relative viewerjs-room-gallery">
                                 <!-- 1 Thumbnail Utama yang Tampil (Trigger) -->
                                 <img src="${room.image}" 
-                                    class="card-img-top rounded-3 gallery-trigger" 
+                                    class="card-img-top rounded-4 gallery-trigger" 
                                     alt="${room.name}" 
                                     style="aspect-ratio: 4/3; object-fit: cover; cursor: pointer;" 
                                     onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
@@ -105,10 +105,10 @@ function renderRooms() {
                                 <span>${room.facilities}</span>
                             </div>
                             <div class="d-flex flex-wrap gap-3 m-0 p-0">
-                                <span class="text-muted small fw-medium bg-body-tertiary px-3 py-1 rounded-pill">
+                                <span class="text-muted small fw-medium bg-body-tertiary border px-3 py-1 rounded-pill">
                                     Kelas: ${room.classType}
                                 </span>
-                                <span class="text-muted small fw-medium bg-body-tertiary px-3 py-1 rounded-pill">
+                                <span class="text-muted small fw-medium bg-body-tertiary border px-3 py-1 rounded-pill">
                                     Jumlah Bed Pasien: ${room.beds}
                                 </span>
                             </div>
