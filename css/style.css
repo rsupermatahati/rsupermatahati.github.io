@@ -542,8 +542,12 @@ body {
 /* Kontrol bersama kedua slider Glider.js (panah & dot) */
 .penawaran-glider .glider-prev,
 .penawaran-glider .glider-next,
+.penawaran-controls .glider-prev,
+.penawaran-controls .glider-next,
 .sponsor-glider .glider-prev,
-.sponsor-glider .glider-next {
+.sponsor-glider .glider-next,
+.sponsor-controls .glider-prev,
+.sponsor-controls .glider-next {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -577,19 +581,44 @@ body {
 .penawaran-glider .glider-prev:focus-visible,
 .penawaran-glider .glider-next:hover,
 .penawaran-glider .glider-next:focus-visible,
+.penawaran-controls .glider-prev:hover,
+.penawaran-controls .glider-prev:focus-visible,
+.penawaran-controls .glider-next:hover,
+.penawaran-controls .glider-next:focus-visible,
 .sponsor-glider .glider-prev:hover,
 .sponsor-glider .glider-prev:focus-visible,
 .sponsor-glider .glider-next:hover,
-.sponsor-glider .glider-next:focus-visible {
+.sponsor-glider .glider-next:focus-visible,
+.sponsor-controls .glider-prev:hover,
+.sponsor-controls .glider-prev:focus-visible,
+.sponsor-controls .glider-next:hover,
+.sponsor-controls .glider-next:focus-visible {
     background-color: var(--bs-success);
     color: var(--bs-white);
 }
 
 .penawaran-glider .glider-prev.disabled,
 .penawaran-glider .glider-next.disabled,
+.penawaran-controls .glider-prev.disabled,
+.penawaran-controls .glider-next.disabled,
 .sponsor-glider .glider-prev.disabled,
-.sponsor-glider .glider-next.disabled {
+.sponsor-glider .glider-next.disabled,
+.sponsor-controls .glider-prev.disabled,
+.sponsor-controls .glider-next.disabled {
     opacity: .35;
+}
+
+/* Panah slider di header: ikut alur flex, bukan absolut seperti default Glider */
+.penawaran-controls .glider-prev,
+.penawaran-controls .glider-next,
+.sponsor-controls .glider-prev,
+.sponsor-controls .glider-next {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    flex: 0 0 auto;
 }
 
 .penawaran-glider .glider-dots,

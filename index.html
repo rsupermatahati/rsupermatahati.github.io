@@ -193,7 +193,7 @@
       </div>
     </div>
 
-    <div class="container margintop">
+    <div class="container margintop mb-4">
       <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3 g-4 justify-content-center">
         <div class="col">
           <div class="card bg-body-tertiary border-0 h-100 rounded-4 shadow-sm" data-aos="fade-up" data-aos-offset="1"
@@ -261,10 +261,20 @@
       </div>
     </div>
 
-    <div id="penawaran-sepesial" class="container pt-5">
-      <div class="mb-4">
-        <h2 class="h1 text-center fw-bold text-success fontgreen">Sepesial untuk Anda</h2>
-        <p class="text-center fs-6 fw-medium">Paket &amp; Promo Spesial dari RSU Permata Hati.</p>
+    <div id="penawaran-sepesial" class="container py-5">
+      <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h2 class="h1 fw-bold text-success fontgreen">Sepesial untuk Anda</h2>
+          <p class="mb-0 fs-6 fw-medium">Paket &amp; Promo Spesial dari RSU Permata Hati.</p>
+        </div>
+        <div class="penawaran-controls d-flex gap-2">
+          <button type="button" class="glider-prev" aria-label="Slide sebelumnya">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="glider-next" aria-label="Slide berikutnya">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
       <div class="glider-contain penawaran-glider">
         <div class="glider">
@@ -301,39 +311,44 @@
               tabindex="0" role="button" class="border" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
           </div>
         </div>
-
-        <button type="button" class="glider-prev" aria-label="Slide sebelumnya">
-          <i class="bi bi-chevron-left" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="glider-next" aria-label="Slide berikutnya">
-          <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        </button>
-
-        <div id="resp-dots" class="dots"></div>
+        <div id="penawaran-dots" class="dots"></div>
       </div>
     </div>
 
-    <div class="bg-body py-5 overflow-hidden">
+    <div class="overflow-hidden py-5 mt-3">
       <div class="container">
-        <div class="row row-cols-1 d-flex justify-content-center">
-          <div class="col-12 col-md-10 py-3" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
-            <h2 class="h1 text-center fw-bold text-success fontgreen">Layanan Unggulan RSU Permata Hati</h2>
-            <p class="text-center fs-6 fw-medium">
-              RSU Permata Hati hadir untuk memberikan pelayanan kesehatan yang aman, mudah diakses, terjangkau, dan
-              profesional. Kami terus berkomitmen menghadirkan sistem modern serta layanan yang memudahkan pasien dan
-              keluarga dalam setiap proses perawatan.
-            </p>
+        <div class="row">
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card h-100 rounded-4 border-0">
+              <div class="card-body p-0 d-flex flex-column justify-content-center">
+                <h2 class="h1 fw-bold text-success fontgreen">Layanan Unggulan<br>RSU Permata Hati</h2>
+                <p class="h5 fw-normal">
+                  RSU Permata Hati hadir untuk memberikan pelayanan kesehatan yang aman, mudah diakses, terjangkau, dan
+                  profesional. Kami terus berkomitmen menghadirkan sistem modern serta layanan yang memudahkan pasien dan
+                  keluarga dalam setiap proses perawatan.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-8">
+            <div class="card h-100 rounded-4 border-0">
+              <div class="card-body p-0">
+                <img src="/assets/images/ambulance-ugd.jpg" class="img-fluid rounded-4 viewerjs" alt="Care with Love"
+                  data-aos="fade-left" data-aos-offset="1" data-aos-duration="900"
+                  onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
+              </div>
+            </div>
           </div>
         </div>
-        <div class="row row-cols-1 row-cols-lg-2 py-3">
-          <div class="col d-flex justify-content-center align-items-center py-1">
-            <img src="/assets/images/ambulance-ugd.jpg" class="img-6x4-cover-top w-100 rounded-4 img-thumbnail viewerjs"
-              alt="Care with Love" data-aos="fade-right" data-aos-offset="1" data-aos-duration="900" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
-          </div>
-          <div class="col p-3">
-            <div class="row row-cols-1 g-3">
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
+      </div>
+    </div>
+
+    <div class="overflow-hidden">
+      <div class="container">
+        <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-4 g-4 py-3">
+          <div class="col">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body d-flex justify-content-start gap-3">
                 <div class="text-center">
                   <i class="bi bi-clipboard-pulse fs-1 text-success"></i>
                 </div>
@@ -343,8 +358,11 @@
                   elektronik, sehingga lebih aman, cepat, dan mudah diakses.
                 </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body d-flex justify-content-start gap-3">
                 <div class="text-center">
                   <i class="bi bi-shield-plus fs-1 text-success"></i>
                 </div>
@@ -355,8 +373,11 @@
                   demi memudahkan pasien dalam mendapatkan layanan.
                 </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body d-flex justify-content-start gap-3">
                 <div class="text-center">
                   <i class="bi bi-credit-card fs-1 text-success"></i>
                 </div>
@@ -367,8 +388,11 @@
                   perawatan dan kenyamanan pasien.
                 </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+              <div class="card-body d-flex justify-content-start gap-3">
                 <div class="text-center"><i class="bi bi-calendar-plus fs-1 text-success"></i></div>
                 <div class="text-start">
                   <h3 class="h5 text-success">KONSULTASI KESEHATAN BERSAMA DOKTER</h3>
@@ -383,65 +407,87 @@
       </div>
     </div>
 
-    <div class="bg-body-tertiary py-5 overflow-hidden">
+    <div class="bg-body overflow-hidden py-5 mt-3">
       <div class="container">
-        <div class="row row-cols-1 d-flex justify-content-center">
-          <div class="col-12 col-md-10 py-3" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
-            <h2 class="h1 text-center fw-bold text-success fontgreen">Kenapa Harus RSU Permata Hati?</h2>
-            <p class="text-center fs-6 fw-medium">
-              RSU Permata Hati berkomitmen memberikan pelayanan terbaik dengan fasilitas modern, tenaga medis
-              berpengalaman, dan akses yang mudah.
-            </p>
+        <div class="row">
+          <div class="col-12 col-md-6 col-xl-8">
+            <div class="card h-100 rounded-4 border-0">
+              <div class="card-body p-0">
+                <img src="/assets/images/ph.jpg" class="img-fluid rounded-4 viewerjs"
+                alt="Mobile JKN" data-aos="fade-right" data-aos-offset="1" data-aos-duration="900"
+                onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card h-100 rounded-4 border-0">
+              <div class="card-body p-0 d-flex flex-column justify-content-center">
+                <h2 class="h1 fw-bold text-success fontgreen">Kenapa Harus<br>RSU Permata Hati?</h2>
+                <p class="h5 fw-normal">
+                  RSU Permata Hati berkomitmen memberikan pelayanan terbaik dengan fasilitas modern, tenaga medis
+                  berpengalaman, dan akses yang mudah.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="row row-cols-1 row-cols-lg-2 py-3">
-          <div class="col p-3">
-            <div class="row row-cols-1 g-3">
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
-                <div class="text-center">
+      </div>
+    </div>
+
+    <div class="bg-body overflow-hidden">
+      <div class="container">
+        <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-4 g-4 py-3">
+              <div class="col">
+                <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+                  <div class="card-body d-flex justify-content-start gap-3">
+                    <div class="text-center">
                   <i class="bi bi-people fs-1 text-success"></i>
                 </div>
                 <div class="text-start">
                   <h3 class="h5 text-success">DOKTER BERKUALITAS</h3>
                   Dokter berkompeten dan terlatih siap melayani demi kesembuhan pasien.
                 </div>
+                  </div>
+                </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
-                <div class="text-center">
+              <div class="col">
+                <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+                  <div class="card-body d-flex justify-content-start gap-3">
+                    <div class="text-center">
                   <i class="bi bi-shield-plus fs-1 text-success"></i>
                 </div>
                 <div class="text-start">
                   <h3 class="h5 text-success">PELAYANAN BERKUALITAS</h3>
                   Siap melayani Anda setiap saat dengan semangat "Care with Love".
                 </div>
+                  </div>
+                </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
-                <div class="text-center">
+              <div class="col">
+                <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+                  <div class="card-body d-flex justify-content-start gap-3">
+                    <div class="text-center">
                   <i class="bi bi-heart-pulse fs-1 text-success"></i>
                 </div>
                 <div class="text-start">
                   <h3 class="h5 text-success">UNIT GAWAT DARURAT</h3>
                   Menangani kasus darurat dengan cepat, tepat, dan profesional.
                 </div>
+                  </div>
+                </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
-                <div class="text-center"><i class="bi bi-suitcase-lg fs-1 text-success"></i></div>
+              <div class="col">
+                <div class="card h-100 rounded-4 border bg-body-tertiary service-card">
+                  <div class="card-body d-flex justify-content-start gap-3">
+                    <div class="text-center"><i class="bi bi-suitcase-lg fs-1 text-success"></i></div>
                 <div class="text-start">
                   <h3 class="h5 text-success">PERALATAN MEDIS</h3>
                   Fasilitas modern untuk mendukung diagnosis dan perawatan pasien.
                 </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col order-first order-lg-last d-flex justify-content-center align-items-center py-1">
-            <img src="/assets/images/ph.jpg" class="img-6x4-cover-top w-100 rounded-4 img-thumbnail viewerjs"
-              alt="Mobile JKN" data-aos="fade-left" data-aos-offset="1" data-aos-duration="900" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
-          </div>
-        </div>
       </div>
     </div>
 
@@ -575,9 +621,19 @@
     </div>
 
     <div class="container" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
-      <div class="mb-4">
-        <h2 class="h1 text-center fw-bold text-success fontgreen">Mitra &amp; Kerjasama</h2>
-        <p class="text-center fs-6 fw-medium">Mitra &amp; Kerjasama RSU Permata Hati</p>
+      <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h2 class="h1 fw-bold text-success fontgreen">Mitra &amp; Kerjasama</h2>
+          <p class="mb-0 fs-6 fw-medium">Mitra &amp; Kerjasama RSU Permata Hati</p>
+        </div>
+        <div class="sponsor-controls d-flex gap-2">
+          <button type="button" class="glider-prev" aria-label="Mitra sebelumnya">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="glider-next" aria-label="Mitra berikutnya">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -674,13 +730,6 @@
           </div>
         </div>
 
-        <button type="button" class="glider-prev" aria-label="Mitra sebelumnya">
-          <i class="bi bi-chevron-left" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="glider-next" aria-label="Mitra berikutnya">
-          <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        </button>
-
         <div id="sponsor-dots" class="dots"></div>
       </div>
     </div>
@@ -720,8 +769,7 @@
               </div>
             </div>
             <div class="row row-cols-1 g-3">
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
+              <div class="col p-2 d-flex justify-content-start gap-3">
                 <div class="text-center">
                   <i class="bi bi-android2 fs-1 text-success"></i>
                 </div>
@@ -734,8 +782,7 @@
                   </a>
                 </div>
               </div>
-              <div class="col p-2 d-flex justify-content-start gap-3" data-aos="fade-up" data-aos-offset="1"
-                data-aos-duration="500">
+              <div class="col p-2 d-flex justify-content-start gap-3">
                 <div class="text-center">
                   <i class="bi bi-apple fs-1 text-success"></i>
                 </div>
@@ -968,7 +1015,7 @@
         scrollLock: true,
         rewind: true,
         duration: 0.4,
-        dots: '#resp-dots',
+        dots: '#penawaran-dots',
         arrows: {
           prev: '#penawaran-sepesial .glider-prev',
           next: '#penawaran-sepesial .glider-next'
@@ -1088,8 +1135,8 @@
         duration: 0.4,
         dots: '#sponsor-dots',
         arrows: {
-          prev: '#sponsor-glider .glider-prev',
-          next: '#sponsor-glider .glider-next'
+          prev: '.sponsor-controls .glider-prev',
+          next: '.sponsor-controls .glider-next'
         },
         responsive: [
           { breakpoint: 576, settings: { slidesToShow: 1 } },
