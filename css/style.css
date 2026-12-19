@@ -246,7 +246,7 @@ body {
 }
 
 /* Biar seluruh area tombol bisa diklik, bukan cuma ikonnya */
-.goog-te-gadget-simple > span {
+.goog-te-gadget-simple>span {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -300,7 +300,7 @@ body {
 }
 
 /* Sembunyikan teks "Select Language"/nama bahasa secara visual, tetap terbaca screen reader */
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed > span:first-of-type {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed>span:first-of-type {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;
@@ -445,6 +445,7 @@ body {
     object-fit: cover;
     object-position: 50% 0%;
 }
+
 /* Thumbnail YouTube: bukan video player, klik membuka YouTube di tab baru */
 .yt-thumb {
     display: block;
@@ -578,21 +579,21 @@ body {
 }
 
 .penawaran-glider .glider-prev:hover,
-.penawaran-glider .glider-prev:focus-visible,
+.penawaran-glider .glider-prev:focus,
 .penawaran-glider .glider-next:hover,
-.penawaran-glider .glider-next:focus-visible,
+.penawaran-glider .glider-next:focus,
 .penawaran-controls .glider-prev:hover,
-.penawaran-controls .glider-prev:focus-visible,
+.penawaran-controls .glider-prev:focus,
 .penawaran-controls .glider-next:hover,
-.penawaran-controls .glider-next:focus-visible,
+.penawaran-controls .glider-next:focus,
 .sponsor-glider .glider-prev:hover,
-.sponsor-glider .glider-prev:focus-visible,
+.sponsor-glider .glider-prev:focus,
 .sponsor-glider .glider-next:hover,
-.sponsor-glider .glider-next:focus-visible,
+.sponsor-glider .glider-next:focus,
 .sponsor-controls .glider-prev:hover,
-.sponsor-controls .glider-prev:focus-visible,
+.sponsor-controls .glider-prev:focus,
 .sponsor-controls .glider-next:hover,
-.sponsor-controls .glider-next:focus-visible {
+.sponsor-controls .glider-next:focus {
     background-color: var(--bs-success);
     color: var(--bs-white);
 }
@@ -641,6 +642,6 @@ body {
 }
 
 /* Tabel jadwal dokter: hilangkan border bawah baris terakhir */
-.table-jadwal > tbody > tr:last-child > * {
+.table-jadwal>tbody>tr:last-child>* {
     border-bottom-width: 0;
 }

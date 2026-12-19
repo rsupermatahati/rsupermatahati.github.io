@@ -239,16 +239,17 @@ async function initLatestArticles(limit = LATEST_ARTICLES_LIMIT) {
   // Placeholder hanya tampil jika cache tidak ada / sudah kedaluwarsa
   container.innerHTML = `
     <div class="container mt-5">
-      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
-        <div class="text-center">
-          <h2 class="h1 text-success fw-bold fontgreen mb-2" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
-            Artikel &amp; Informasi Terbaru
-          </h2>
-          <p class="text-body mb-0" data-aos="fade-up" data-aos-offset="1" data-aos-duration="500">
-            Informasi kesehatan dari RSU Permata Hati
-          </p>
+      <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h2 class="h1 fw-bold text-success fontgreen">Artikel &amp; Informasi Terbaru</h2>
+          <p class="mb-0 fs-6 fw-medium">Informasi kesehatan dari RSU Permata Hati</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/pages/artikel-dan-info" role="button" class="btn btn-outline-success rounded-pill px-3">Lainnya <i
+              class="bi bi-arrow-right ms-2"></i></a>
         </div>
       </div>
+
       <div id="list-artikel-baru-grid" class="row row-cols-1 row-cols-lg-3 g-4">
         ${cachedArticles === null ? placeholder : ''}
       </div>
