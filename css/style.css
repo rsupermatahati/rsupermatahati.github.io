@@ -31,7 +31,7 @@ body {
 
 .bg-fade-right {
     background: rgba(var(--bs-black-rgb), 0.7);
-    background: linear-gradient(50deg, rgba(var(--bs-black-rgb), 0.7) 25%, rgba(var(--bs-black-rgb), 0) 75%);
+    background: linear-gradient(50deg, rgba(var(--bs-black-rgb), 0.9) 0%, rgba(var(--bs-black-rgb), 0.1) 100%);
 }
 
 .margintop {
@@ -135,12 +135,6 @@ p.h6 {
     color: var(--bs-heading-color);
 }
 
-/* Judul offcanvas navbar dihapus: navigasi sekarang memakai collapse Bootstrap. */
-.bggradient {
-    background: rgb(25, 135, 84);
-    background: linear-gradient(90deg, rgba(25, 135, 84, 1) 0%, rgba(20, 159, 70, 1) 100%);
-}
-
 @media (orientation: portrait) and (max-width: 767px) {
     .sponsor {
         width: 100%;
@@ -187,6 +181,17 @@ p.h6 {
 
 div.skiptranslate {
     height: 39px;
+}
+
+/* Hilangkan bayangan pada top bar widget Google Translate (class lama) */
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+    box-shadow: none !important;
+}
+
+/* Fallback struktural: tetap kena walau Google ganti nama class top bar */
+body > div.skiptranslate,
+body > div.skiptranslate > div {
+    box-shadow: none !important;
 }
 
 .skiptranslate.goog-te-gadget {
@@ -254,7 +259,8 @@ body {
     height: 100% !important;
 }
 
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed,
+#google_translate_element a {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -268,7 +274,8 @@ body {
     text-decoration: none !important;
 }
 
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed::before {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed::before,
+#google_translate_element a::before {
     content: "\F658";
     display: flex !important;
     align-items: center !important;
@@ -284,23 +291,27 @@ body {
     transition: color 0.15s ease-in-out;
 }
 
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed:hover::before {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed:hover::before,
+#google_translate_element a:hover::before {
     color: var(--bs-success-text-emphasis);
 }
 
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed:focus-visible {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed:focus-visible,
+#google_translate_element a:focus-visible {
     outline: 2px solid var(--bs-success) !important;
     outline-offset: -4px !important;
     border-radius: 50% !important;
 }
 
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span,
+#google_translate_element a span {
     border: none !important;
     color: var(--bs-body-color) !important;
 }
 
 /* Sembunyikan teks "Select Language"/nama bahasa secara visual, tetap terbaca screen reader */
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed>span:first-of-type {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed>span:first-of-type,
+#google_translate_element a>span:first-of-type {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;
@@ -315,7 +326,18 @@ body {
 /* Sembunyikan garis pemisah, panah dropdown, dan gambar spacer 1x1 supaya ikon pas di tengah */
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed img,
 .goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[style*="border-left"],
-.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[aria-hidden="true"] {
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span[aria-hidden="true"],
+#google_translate_element a img,
+#google_translate_element a span[style*="border-left"],
+#google_translate_element a span[aria-hidden="true"] {
+    display: none !important;
+}
+
+/* Sembunyikan link + logo "Google Terjemahan" (Powered by Google) */
+#google_translate_element a[href*="translate.google.com"],
+#google_translate_element .VIpgJd-ZVi9od-l4eHX-hSRGPd,
+#google_translate_element img[src*="googlelogo"],
+#google_translate_element img[alt="Google Terjemahan"] {
     display: none !important;
 }
 
@@ -394,8 +416,8 @@ body {
     margin-top: -4rem;
 }
 
-.min-h-520px {
-    min-height: 520px;
+.min-h-560px {
+    min-height: 560px;
 }
 
 .min-h-400px {

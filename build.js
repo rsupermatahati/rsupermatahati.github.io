@@ -151,35 +151,29 @@ async function build() {
   }
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
-  // Copy static assets (non-html/css/js)
+  // Copy all static assets (non-html/css/js) recursively, preserving paths
   console.log('📦 Copying static assets...');
+  const SKIP_DIRS = new Set(['dist', 'node_modules', '.git']);
+  const SKIP_ROOT_FILES = new Set(['build.js', 'package.json', 'package-lock.json', 'README.md', '.gitignore']);
 
-  const assetsDir = path.join(SRC_DIR, 'assets');
-  if (fs.existsSync(assetsDir)) {
-    copyDirRecursive(assetsDir, path.join(DIST_DIR, 'assets'));
-    console.log('  ✓ assets/images');
-  }
-
-  const iconsDir = path.join(SRC_DIR, 'icons');
-  if (fs.existsSync(iconsDir)) {
-    copyDirRecursive(iconsDir, path.join(DIST_DIR, 'icons'));
-    console.log('  ✓ icons');
-  }
-
-  const rootFiles = ['.htaccess', 'robots.txt', 'sitemap.xml'];
-  for (const file of rootFiles) {
-    const src = path.join(SRC_DIR, file);
-    if (fs.existsSync(src)) {
-      fs.copyFileSync(src, path.join(DIST_DIR, file));
-      console.log(`  ✓ ${file}`);
+  function copyStaticFiles(srcDir, destDir, isRoot) {
+    if (!fs.existsSync(srcDir)) return;
+    for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (SKIP_DIRS.has(entry.name) || entry.name.startsWith('.')) continue;
+        copyStaticFiles(path.join(srcDir, entry.name), path.join(destDir, entry.name), false);
+        continue;
+      }
+      if (isRoot && SKIP_ROOT_FILES.has(entry.name)) continue;
+      if (/\.(html|css|js)$/i.test(entry.name)) continue;
+      fs.mkdirSync(destDir, { recursive: true });
+      const srcFile = path.join(srcDir, entry.name);
+      fs.copyFileSync(srcFile, path.join(destDir, entry.name));
+      console.log(`  ✓ ${path.relative(SRC_DIR, srcFile)}`);
     }
   }
 
-  const manifestSrc = path.join(SRC_DIR, 'manifest.json');
-  if (fs.existsSync(manifestSrc)) {
-    fs.copyFileSync(manifestSrc, path.join(DIST_DIR, 'manifest.json'));
-    console.log('  ✓ manifest.json');
-  }
+  copyStaticFiles(SRC_DIR, DIST_DIR, true);
 
   // Process HTML files
   console.log('\n📄 Minifying HTML files...');

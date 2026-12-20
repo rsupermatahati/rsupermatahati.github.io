@@ -74,22 +74,18 @@ function renderRooms() {
                 <div class="card-body p-0 m-0">
                     <div class="row gy-2">
                         <div class="col-12 col-lg-4 col-xxl-3">
-                            <!-- Pembungkus Galeri -->
                             <div class="overflow-hidden bg-body-tertiary border rounded-4 position-relative viewerjs-room-gallery">
-                                <!-- 1 Thumbnail Utama yang Tampil (Trigger) -->
                                 <img src="${room.image}" 
                                     class="card-img-top rounded-4 gallery-trigger" 
                                     alt="${room.name}" 
                                     style="aspect-ratio: 4/3; object-fit: cover; cursor: pointer;" 
                                     onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
                                 
-                                <!-- Badge indikator jumlah foto (Opsional) -->
                                 ${galleryImages.length > 1 ? `
                                 <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-2" style="pointer-events: none;">
                                     +${galleryImages.length} Foto
                                 </span>` : ''}
 
-                                <!-- Daftar Gambar Slide (Tersembunyi) -->
                                 <div class="gallery-list d-none">
                                     ${galleryImages.map((imgUrl, index) => `
                                         <img src="${imgUrl}" alt="${room.name} - Foto ${index + 1}" onerror="this.onerror=null;this.src='/assets/images/image-placeholder.svg';">
