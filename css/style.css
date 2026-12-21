@@ -120,6 +120,40 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
+th.doctor-name {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+}
+
+th.th-jadwal {
+    min-width: 100px;
+}
+
+@media (min-width: 576px) {
+    th.doctor-name {
+        width: 250px;
+        min-width: 250px;
+        max-width: 250px;
+    }
+}
+
+@media (min-width: 768px) {
+    th.doctor-name {
+        width: 300px;
+        min-width: 300px;
+        max-width: 300px;
+    }
+}
+
+@media (min-width: 992px) {
+    th.doctor-name {
+        width: 400px;
+        min-width: 400px;
+        max-width: 400px;
+    }
+}
+
 /* Kelas ukuran heading pada elemen non-heading (mis. <p class="h6"> untuk
    subjudul) tetap membawa tipografi heading. */
 p.h1,

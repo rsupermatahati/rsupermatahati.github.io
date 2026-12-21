@@ -213,15 +213,20 @@ function initJadwalDokter() {
                     var slots = (doc.jadwal && doc.jadwal[day]) ? doc.jadwal[day] : [];
                     var isFiltered = hariFilter === day;
                     var isHariIni = hariIni === day;
-                    var tdClass = "";
+                    var tdClasses = [];
+
+                    // Sembunyikan kolom hari lain saat filter hari aktif
+                    if (hariFilter && !isFiltered) tdClasses.push("d-none");
 
                     if (isFiltered) {
                         // Highlight dari dropdown "pilih hari"
-                        tdClass = ' class="bg-primary bg-opacity-10"';
+                        tdClasses.push("bg-primary", "bg-opacity-10");
                     } else if (isHariIni) {
                         // Highlight halus untuk kolom hari ini
-                        tdClass = ' class="bg-success bg-opacity-10"';
+                        tdClasses.push("bg-success", "bg-opacity-10");
                     }
+
+                    var tdClass = tdClasses.length ? ' class="' + tdClasses.join(" ") + '"' : "";
 
                     if (slots.length === 0) {
                         return "<td" + tdClass + '><span class="text-body-secondary">-</span></td>';
@@ -245,7 +250,7 @@ function initJadwalDokter() {
             }).join("");
 
             return (
-                '<div class="card border rounded-4 p-0 mb-4">' +
+                '<div class="card border border-1 rounded-4 p-0 mb-4">' +
                 '<div class="card-header border-0 rounded-top-4 d-flex justify-content-between align-items-center py-3">' +
                 '<h2 class="h5 mb-0 fw-medium">' + escapeHtml(poliName) + "</h2>" +
                 '<span class="small">' + doctors.length + " Dokter</span>" +
@@ -255,19 +260,24 @@ function initJadwalDokter() {
                 '<table class="table table-jadwal p-0 m-0 rounded-bottom-4">' +
                 '<thead>' +
                 "<tr>" +
-                "<th>Dokter</th>" +
+                '<th class="doctor-name">Dokter</th>' +
                 DAYS.map(function (day) {
                     var isFiltered = hariFilter === day;
                     var isHariIni = hariIni === day;
-                    var thClass = "";
+                    var thClasses = [];
+
+                    // Sembunyikan kolom hari lain saat filter hari aktif
+                    if (hariFilter && !isFiltered) thClasses.push("d-none");
 
                     if (isFiltered) {
                         // Samakan dengan highlight kolom dari dropdown "pilih hari"
-                        thClass = ' class="bg-primary bg-opacity-10"';
+                        thClasses.push("bg-primary", "bg-opacity-10");
                     } else if (isHariIni) {
                         // Samakan dengan highlight kolom hari ini
-                        thClass = ' class="bg-success bg-opacity-10"';
+                        thClasses.push("bg-success", "bg-opacity-10");
                     }
+
+                    var thClass = thClasses.length ? ' class="th-jadwal ' + thClasses.join(" ") + '"' : "";
 
                     return "<th" + thClass + ">" +
                         capitalize(day) +
