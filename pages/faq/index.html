@@ -132,7 +132,16 @@
   <div id="wa" role="complementary" aria-label="Kontak WhatsApp"></div>
   <div id="nav"></div>
   <header id="header"></header>
-  <main id="content"></main>
+  <div class="container">
+    <div class="row py-5">
+      <div class="col-12 col-xl-8 p-0">
+        <main id="content"></main>
+      </div>
+      <div class="col-12 col-xl-4 p-0">
+        <aside id="fb"></aside>
+      </div>
+    </div>
+  </div>
   <footer id="footer"></footer>
 
   <script src="/js/color-modes.js"></script>
@@ -160,7 +169,8 @@
         loadLayout("nav", "/components/nav.html"),
         loadLayout("header", "/components/header.html"),
         loadLayout("content", "content.html"),
-        loadLayout("footer", "/components/footer.html")
+        loadLayout("footer", "/components/footer.html"),
+        loadLayout("fb", "/components/fb.html")
       ]);
       if (typeof initTheme === 'function') initTheme();
       if (typeof initPopup === 'function') initPopup();

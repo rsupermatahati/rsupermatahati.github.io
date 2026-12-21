@@ -201,7 +201,7 @@ function renderLatestArticles(articles, grid) {
               <h3 class="h5 card-title fw-bold mt-2">${escapeHtml(item.judul)}</h3>
             </a>
             <p class="card-text text-body">${escapeHtml(makeExcerpt(item.isi, 100))}</p>
-            <a href="${detailUrl}" class="link-success fw-bold text-decoration-none mt-auto">
+            <a href="${detailUrl}" class="link-success mt-auto">
               Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
             </a>
           </div>
@@ -353,7 +353,7 @@ function renderPagination() {
 
 function changeArticlePage(page) {
   initArticles(page);
-  
+
   const listContainer = document.getElementById('artikel-top');
   if (listContainer) {
     listContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -388,7 +388,7 @@ async function initArticleDetail() {
             article = data.find(item => String(item.id) === String(articleId));
             if (article) break;
           }
-        } catch (e) {}
+        } catch (e) { }
       }
     }
   }
