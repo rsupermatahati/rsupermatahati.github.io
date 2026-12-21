@@ -5,11 +5,11 @@
 # ============================================================
 
 <IfModule mod_headers.c>
-  # JS & CSS: cache pendek + wajib revalidate.
-  # Default Hostinger 7 hari terlalu lama, perubahan kode tidak
-  # langsung terlihat oleh pengunjung yang sudah pernah membuka situs.
+  # JS & CSS: nama file diberi hash konten oleh build.js (mis. style.a1b2c3d4.css),
+  # jadi aman di-cache lama. Setiap perubahan kode menghasilkan nama file baru,
+  # sehingga browser otomatis mengambil versi terbaru tanpa risiko cache basi.
   <FilesMatch "\.(js|css)$">
-    Header set Cache-Control "public, max-age=300, must-revalidate"
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
   # Gambar & font: aman di-cache lama karena jarang berubah.

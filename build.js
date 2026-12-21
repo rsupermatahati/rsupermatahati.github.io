@@ -1,11 +1,16 @@
 #!/usr/bin/env node
-/** 
+/**
  * Build script for rsupermatahati.github.io
  * Minifies HTML, CSS, and JS files, removes comments,
  * and outputs to /dist directory.
+ *
+ * CSS/JS filenames get a content hash (e.g. style.be861f87.css) and
+ * every HTML reference is rewritten to the hashed file, so browsers
+ * can cache them safely for a long time without serving stale code.
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { minify: htmlMinify } = require('html-minifier-terser');
 const CleanCSS = require('clean-css');
 const { minify: terserMinify } = require('terser');
@@ -45,6 +50,61 @@ async function minifyJsFile(filePath) {
     format: { comments: false },
   });
   return result.code || content;
+}
+
+/** Convert Windows path separators to URL-style separators */
+function toPosix(filePath) {
+  return filePath.split(path.sep).join('/');
+}
+
+/** Content hash used as cache-busting postfix (8 hex chars) */
+function contentHash(content) {
+  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
+}
+
+/** style.css -> style.<hash>.css */
+function hashedAssetPath(relativePath, content) {
+  const ext = path.extname(relativePath);
+  return relativePath.slice(0, -ext.length) + '.' + contentHash(content) + ext;
+}
+
+/**
+ * Rewrite local <link href> and <script src> references to the hashed
+ * filenames written in this build. Only assets present in assetMap
+ * (CSS/JS) are touched; images, manifests, etc. keep their names.
+ */
+function rewriteHtmlAssetRefs(html, htmlRelativePath, assetMap) {
+  const htmlDir = path.posix.dirname(toPosix(htmlRelativePath));
+
+  return html.replace(/(\b(?:href|src)\s*=\s*)(["'])([^"']*)\2/gi, (match, prefix, quote, value) => {
+    if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
+
+    const suffixIndex = value.search(/[?#]/);
+    const pathname = suffixIndex === -1 ? value : value.slice(0, suffixIndex);
+    const suffix = suffixIndex === -1 ? '' : value.slice(suffixIndex);
+    if (!pathname) return match;
+
+    const key = pathname.startsWith('/')
+      ? path.posix.normalize(pathname.slice(1))
+      : path.posix.normalize(path.posix.join(htmlDir === '.' ? '' : htmlDir, pathname));
+
+    const hashed = assetMap.get(key);
+    if (!hashed) return match;
+
+    const replacement = pathname.startsWith('/')
+      ? '/' + hashed
+      : path.posix.relative(htmlDir === '.' ? '' : htmlDir, hashed);
+
+    return prefix + quote + replacement + suffix + quote;
+  });
+}
+
+/** Write a generated file inside dist, creating parent folders as needed */
+function writeDistFile(relativePath, content) {
+  const distPath = path.join(DIST_DIR, relativePath);
+  const distDir = path.dirname(distPath);
+  if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
+  fs.writeFileSync(distPath, content);
 }
 
 /** Copy directory recursively (sync) */
@@ -175,51 +235,50 @@ async function build() {
 
   copyStaticFiles(SRC_DIR, DIST_DIR, true);
 
-  // Process HTML files
-  console.log('\n📄 Minifying HTML files...');
-  const htmlFiles = getHtmlFiles();
-  for (const file of htmlFiles) {
-    try {
-      const minified = await minifyHtmlFile(file);
-      const relativePath = path.relative(SRC_DIR, file);
-      const distPath = path.join(DIST_DIR, relativePath);
-      const distDir = path.dirname(distPath);
-      if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
-      fs.writeFileSync(distPath, minified);
-      console.log(`  ✓ ${relativePath}`);
-    } catch (err) {
-      console.error(`  ✗ ${file}: ${err.message}`);
-    }
-  }
+  // Map of source-relative asset path -> hashed path written to dist
+  const assetMap = new Map();
 
-  // Process CSS files
+  // Process CSS files (hashed filename for safe long-term caching)
   console.log('\n🎨 Minifying CSS files...');
   const cssFiles = getCssFiles();
   for (const file of cssFiles) {
     try {
       const minified = await minifyCssFile(file);
-      const relativePath = path.relative(SRC_DIR, file);
-      const distPath = path.join(DIST_DIR, relativePath);
-      const distDir = path.dirname(distPath);
-      if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
-      fs.writeFileSync(distPath, minified);
-      console.log(`  ✓ ${relativePath}`);
+      const relativePath = toPosix(path.relative(SRC_DIR, file));
+      const hashedPath = hashedAssetPath(relativePath, minified);
+      writeDistFile(hashedPath, minified);
+      assetMap.set(relativePath, hashedPath);
+      console.log(`  ✓ ${relativePath} → ${hashedPath}`);
     } catch (err) {
       console.error(`  ✗ ${file}: ${err.message}`);
     }
   }
 
-  // Process JS files
+  // Process JS files (hashed filename for safe long-term caching)
   console.log('\n⚡ Minifying JS files...');
   const jsFiles = getJsFiles();
   for (const file of jsFiles) {
     try {
       const minified = await minifyJsFile(file);
-      const relativePath = path.relative(SRC_DIR, file);
-      const distPath = path.join(DIST_DIR, relativePath);
-      const distDir = path.dirname(distPath);
-      if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
-      fs.writeFileSync(distPath, minified);
+      const relativePath = toPosix(path.relative(SRC_DIR, file));
+      const hashedPath = hashedAssetPath(relativePath, minified);
+      writeDistFile(hashedPath, minified);
+      assetMap.set(relativePath, hashedPath);
+      console.log(`  ✓ ${relativePath} → ${hashedPath}`);
+    } catch (err) {
+      console.error(`  ✗ ${file}: ${err.message}`);
+    }
+  }
+
+  // Process HTML files last, pointing their CSS/JS references to hashed files
+  console.log('\n📄 Minifying HTML files...');
+  const htmlFiles = getHtmlFiles();
+  for (const file of htmlFiles) {
+    try {
+      const relativePath = toPosix(path.relative(SRC_DIR, file));
+      const minified = await minifyHtmlFile(file);
+      const rewritten = rewriteHtmlAssetRefs(minified, relativePath, assetMap);
+      writeDistFile(relativePath, rewritten);
       console.log(`  ✓ ${relativePath}`);
     } catch (err) {
       console.error(`  ✗ ${file}: ${err.message}`);
