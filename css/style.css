@@ -182,13 +182,22 @@ p.h6 {
 .accordion-button:not(.collapsed) {
     color: var(--bs-accordion-active-color);
     background-color: var(--bs-success-bg-subtle);
-    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs---bs-success-border);
+    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs-success-border);
 }
 
 .accordion-button:focus {
     border: none !important;
-    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs---bs-success-border);
+    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs-success-border);
     box-shadow: 0 0 0 0.1rem rgba(var(--bs-success-rgb), 0.5);
+}
+
+/* Bootstrap 5.3 meng-hardcode panah accordion berwarna biru (#6ea8fe) di
+   dark mode. Timpa di elemen ::after dengan spesifisitas yang sama agar
+   aturan ini menang (style.css dimuat setelah bootstrap.min.css).
+   Warna memakai --bs-success-text-emphasis dark theme (#75b798). */
+[data-bs-theme="dark"] .accordion-button::after {
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2375b798'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2375b798'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
 }
 
 div.skiptranslate {
@@ -201,8 +210,8 @@ div.skiptranslate {
 }
 
 /* Fallback struktural: tetap kena walau Google ganti nama class top bar */
-body > div.skiptranslate,
-body > div.skiptranslate > div {
+body>div.skiptranslate,
+body>div.skiptranslate>div {
     box-shadow: none !important;
 }
 
