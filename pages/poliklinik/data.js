@@ -48,6 +48,13 @@ async function initPoli() {
   }
 }
 
+// Helper: ambil nama dokter tanpa gelar depan/belakang untuk parameter pencarian jadwal.
+// Contoh: "dr. I.G.K Darmita, Sp. PD" -> "I.G.K Darmita"
+function getDoctorSearchName(nama) {
+  const tanpaGelarDepan = String(nama || "").replace(/^\s*(?:drg?|Ns|Bdn|Apt)\.?\s+/i, "");
+  return tanpaGelarDepan.split(",")[0].trim();
+}
+
 // Helper Function: Khusus untuk memproses & merender data menjadi HTML
 function renderPoli(rawData, mainContainer) {
   // Grouping data datar berdasarkan kolom 'poli'
@@ -87,7 +94,7 @@ function renderPoli(rawData, mainContainer) {
     const ariaSelected = isActive ? "true" : "false";
 
     navTabsHTML += `
-      <button class="nav-link${activeButtonClass} text-start rounded"
+      <button class="nav-link${activeButtonClass} text-start px-3 border rounded-pill"
         id="${tabId}"
         data-bs-toggle="pill"
         data-bs-target="#${paneId}"
@@ -104,7 +111,7 @@ function renderPoli(rawData, mainContainer) {
     poli.dokter.forEach((dokter) => {
       doctorCardsHTML += `
         <div class="col">
-          <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(dokter.nama)}" class="text-decoration-none text-body">
+          <a href="/pages/jadwal-dokter/?dokter=${encodeURIComponent(getDoctorSearchName(dokter.nama))}" class="text-decoration-none text-body">
             <div class="card h-100 border rounded-4 bg-body-tertiary">
               <img src="${safeUrl(dokter.foto, '/assets/images/image-placeholder.svg')}" 
                   loading="lazy" 
@@ -142,15 +149,15 @@ function renderPoli(rawData, mainContainer) {
 
   const masterHTML = `
     <div class="row g-3 g-lg-4">
-      <div class="col-12 col-md-3">
-        <div class="nav flex-row flex-md-column nav-pills bg-body-tertiary rounded p-2 gap-1 poli-tabs"
+      <div class="col-12 col-lg-3 col-xxl-2">
+        <div class="nav flex-row flex-lg-column nav-pills gap-2 poli-tabs"
           id="poli-tab"
           role="tablist"
           aria-orientation="vertical">
           ${navTabsHTML}
         </div>
       </div>
-      <div class="col-12 col-md-9">
+      <div class="col-12 col-lg-9 col-xxl-10">
         <div class="tab-content" id="poli-tab-content">
           ${tabPanesHTML}
         </div>

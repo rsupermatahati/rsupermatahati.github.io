@@ -417,7 +417,7 @@ async function initArticleDetail() {
         </ol>
       </nav>
 
-      <h1 class="fw-bold mb-3">${escapeHtml(article.judul)}</h1>
+      <h1 class="fw-bold text-success mb-3">${escapeHtml(article.judul)}</h1>
 
       <div class="text-muted small mb-4 pb-2 d-flex align-items-center gap-3">
         <span><i class="bi bi-calendar3 me-1"></i>${escapeHtml(formatDateID(article.tanggal))}</span>
